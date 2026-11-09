@@ -28,11 +28,12 @@ free_vs_pro:
   - { feature: "Email and Discord support", free: "yes", pro: "yes" }
 screenshots:
   - "/images/products/bytepopup/01-popup-live.webp"
-  - "/images/products/bytepopup/02-popup-editor.webp"
-  - "/images/products/bytepopup/03-page-targeting.webp"
-  - "/images/products/bytepopup/04-popup-list.webp"
+  - "/images/products/bytepopup/02-analytics.webp"
+  - "/images/products/bytepopup/03-popup-list.webp"
+  - "/images/products/bytepopup/04-templates.webp"
+  - "/images/products/bytepopup/05-popup-editor.webp"
 links:
-  video_url: "https://youtu.be/ZZm7nixf0vA"
+  video_url: "https://youtu.be/ZWUbvl0mV6M"
   store_url: "https://wordpress.org/plugins/bytepopup/"
   buy_url: "https://grintbyte.lemonsqueezy.com/buy/REPLACE-WITH-VARIANT-UUID"
 featured: true
