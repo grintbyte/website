@@ -30,6 +30,13 @@ free_vs_pro:
   - { feature: "Iklan banner di Beranda", free: "Sesekali", pro: "Tidak ada" }
   - { feature: "Backup dan restore", free: "yes", pro: "yes" }
   - { feature: "Dukungan WhatsApp", free: "yes", pro: "yes" }
+hero:
+  eyebrow: "Aplikasi Kasir & HPP Toko Roti Offline"
+  headline: "Hitung HPP, Resep & Kasir Toko Roti — Jalan Tanpa Internet."
+  subheadline: "POS offline-first untuk bakery dan pastry. Catat penjualan, resep, dan stok bahan dari HP. Gratis selamanya, tersedia Pro Lifetime & Whitelabel."
+  cta_primary_text: "Mulai Gratis Selamanya"
+  cta_secondary_text: "Lihat Harga"
+  note: "Android · Offline-first · Tanpa langganan bulanan di Pro"
 ---
 
 Doughos adalah aplikasi kasir khusus toko roti, pastry, dan kue: bakery, cake shop, hingga dapur produksi rumahan. Satu aplikasi untuk mencatat penjualan, mengelola produk dan kategori, menyimpan resep beserta harga pokoknya, dan memantau stok bahan baku. Data tersimpan di HP atau tablet Anda, bukan di server, jadi kasir tetap bisa dipakai di lokasi tanpa sinyal.

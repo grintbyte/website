@@ -49,6 +49,21 @@ links:
   whatsapp_url: "https://wa.me/6285161364811?text=NeedSupport:Doughos"
 featured: false
 status: "Available"
+hero:
+  eyebrow: "Offline-first Bakery POS"
+  headline: "Bakery POS, Recipe Costing & Inventory — Built for Offline Speed."
+  subheadline: "Offline-first POS for bakeries and pastry shops. Track sales, recipes, and ingredient stock on Android without internet. Free forever, plus Pro Lifetime & Whitelabel."
+  cta_primary:
+    text: "Start Free Forever"
+    url: "https://play.google.com/store/apps/details?id=com.grintbyte.doughos"
+  cta_secondary:
+    text: "See Pricing"
+    url: "#compare"
+  note: "Android · Offline-first · One-time Pro Lifetime option"
+  screens:
+    - "/images/products/doughos/06-dashboard.webp"
+    - "/images/products/doughos/03-checkout.webp"
+    - "/images/products/doughos/04-receipt.webp"
 ---
 
 Doughos is a point-of-sale app built for bakeries, pastry and cake shops, and home baking businesses. One app to record sales, manage products and categories, keep recipes with their cost price, and track raw-material stock. Data lives on your phone or tablet, not on a server, so the register works anywhere, even with no signal at all.

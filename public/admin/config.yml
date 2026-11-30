@@ -96,6 +96,38 @@ collections:
         widget: select
         options: [Available, "Coming Soon"]
         default: Available
+      - name: hero
+        label: "Landing hero (opsional, untuk aplikasi)"
+        widget: object
+        required: false
+        collapsed: true
+        hint: "Kalau diisi, hero default produk diganti headline SEO + mockup HP (pertama dipakai Doughos). Teks Indonesianya diisi di Products (Bahasa Indonesia)."
+        fields:
+          - { name: eyebrow, label: Badge / eyebrow, widget: string, required: false }
+          - { name: headline, label: "Headline (H1, untuk SEO)", widget: string, required: false }
+          - { name: subheadline, label: Subheadline, widget: text, required: false }
+          - name: cta_primary
+            label: CTA utama
+            widget: object
+            required: false
+            fields:
+              - { name: text, label: Teks, widget: string }
+              - { name: url, label: URL, widget: string }
+          - name: cta_secondary
+            label: CTA kedua
+            widget: object
+            required: false
+            fields:
+              - { name: text, label: Teks, widget: string }
+              - { name: url, label: "URL (boleh anchor, mis. #compare)", widget: string }
+          - { name: note, label: "Catatan kecil di bawah CTA", widget: string, required: false }
+          - { name: image, label: "Foto/ilustrasi latar (HD)", widget: image, required: false, hint: "Kosong = gradien placeholder. Upload foto bakery HD di sini." }
+          - name: screens
+            label: "Screen aplikasi (maks. 3; pertama tampil dalam frame HP)"
+            widget: list
+            required: false
+            max: 3
+            field: { name: image, label: Screen, widget: image }
       - { name: body, label: Description, widget: markdown }
 
   # Terjemahan produk ke bahasa Indonesia. Nama file HARUS sama persis dengan
@@ -127,6 +159,19 @@ collections:
           - { name: feature, label: Fitur, widget: string }
           - { name: free, label: Free, widget: string, default: "yes" }
           - { name: pro, label: Pro, widget: string, default: "yes" }
+      - name: hero
+        label: "Landing hero (ID)"
+        widget: object
+        required: false
+        collapsed: true
+        hint: "Teks Indonesia untuk landing hero; gambar dan URL CTA ikut versi Inggris."
+        fields:
+          - { name: eyebrow, label: Badge / eyebrow, widget: string, required: false }
+          - { name: headline, label: "Headline (H1)", widget: string, required: false }
+          - { name: subheadline, label: Subheadline, widget: text, required: false }
+          - { name: cta_primary_text, label: "Teks CTA utama", widget: string, required: false }
+          - { name: cta_secondary_text, label: "Teks CTA kedua", widget: string, required: false }
+          - { name: note, label: "Catatan kecil di bawah CTA", widget: string, required: false }
       - { name: body, label: "Deskripsi panjang (ID)", widget: markdown }
 
   - name: posts

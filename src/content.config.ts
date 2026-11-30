@@ -49,6 +49,23 @@ const products = defineCollection({
       .default({}),
     featured: z.boolean().default(false),
     status: z.enum(["Available", "Coming Soon"]).default("Available"),
+    // Optional landing-style hero (owner-directed, first used on Doughos):
+    // replaces the default product hero with an SEO headline, its own CTAs
+    // and a phone-mockup visual. The Indonesian text lives in products-id.
+    hero: z
+      .object({
+        eyebrow: z.string(),
+        headline: z.string(),
+        subheadline: z.string(),
+        cta_primary: z.object({ text: z.string(), url: z.string() }),
+        cta_secondary: z.object({ text: z.string(), url: z.string() }).optional(),
+        note: z.string().optional(),
+        // Background photo/illustration; empty = a placeholder gradient.
+        image: z.string().optional(),
+        // Up to 3 app screens; the first renders inside the phone frame.
+        screens: z.array(z.string()).max(3).default([]),
+      })
+      .optional(),
   }),
 });
 
@@ -75,6 +92,18 @@ const productsId = defineCollection({
     // empty = the English strings. Structured-data pricing stays English.
     price: z.string().optional(),
     compatibility: z.string().optional(),
+    // Indonesian text for the landing-style hero; visuals and CTA URLs come
+    // from the English product file.
+    hero: z
+      .object({
+        eyebrow: z.string().optional(),
+        headline: z.string().optional(),
+        subheadline: z.string().optional(),
+        cta_primary_text: z.string().optional(),
+        cta_secondary_text: z.string().optional(),
+        note: z.string().optional(),
+      })
+      .optional(),
   }),
 });
 

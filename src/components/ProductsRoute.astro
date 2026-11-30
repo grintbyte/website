@@ -171,6 +171,27 @@ const related = product
   : [];
 const Content = product ? (await render(lang === "id" && trans ? trans : product)).Content : null;
 
+// Landing-style hero (optional): English file owns the structure and visuals,
+// the products-id file overrides the text per field.
+const heroEn = product?.data.hero;
+const tHero = lang === "id" ? t?.hero : undefined;
+const hero = heroEn
+  ? {
+      ...heroEn,
+      ...(tHero && {
+        eyebrow: tHero.eyebrow || heroEn.eyebrow,
+        headline: tHero.headline || heroEn.headline,
+        subheadline: tHero.subheadline || heroEn.subheadline,
+        note: tHero.note || heroEn.note,
+        cta_primary: { ...heroEn.cta_primary, text: tHero.cta_primary_text || heroEn.cta_primary.text },
+        cta_secondary:
+          heroEn.cta_secondary && { ...heroEn.cta_secondary, text: tHero.cta_secondary_text || heroEn.cta_secondary.text },
+      }),
+    }
+  : undefined;
+// Hero CTA targets: external links and in-page anchors pass through untouched.
+const ctaHref = (url: string) => (/^(https?:|#|mailto:)/.test(url) ? url : localeHref(lang, url));
+
 // CTA labels and glyphs per owner: crown = Pro purchase, download = free version.
 const isWpOrg = data?.links.store_url?.includes("wordpress.org") ?? false;
 // A Google Play buy link is a store download, not a Lemon Squeezy checkout.
@@ -480,8 +501,88 @@ const crumbs = breadcrumbLd(
         </>
       )}
     </Fragment>
-    <!-- Hero: same family as the home/solution heroes. The visual is the
-         product's first REAL screenshot in a browser frame; never a mockup. -->
+    {hero ? (
+      /* Landing-style hero (owner-directed): SEO headline, own CTAs, and a
+         phone mockup over a replaceable background (hero.image via CMS;
+         placeholder gradient until the owner uploads a real photo). */
+      <section class="relative overflow-hidden">
+        <CircuitMotif />
+        <div class="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:py-16 lg:grid-cols-[3fr_2fr]">
+          <div>
+            <nav aria-label="Breadcrumb" class="reveal revealed text-sm text-ink-soft">
+              <a href={href("/products")} class="hover:text-brand hover:underline">{S.products}</a>
+              <span aria-hidden="true"> / </span>
+              <a href={href(`/products/${productCategory?.slug}`)} class="hover:text-brand hover:underline">
+                {productCategoryLabel}
+              </a>
+              <span aria-hidden="true"> / </span>
+              <span aria-current="page">{data.title}</span>
+            </nav>
+            <p class="reveal revealed mt-6" style="--reveal-delay:.05s">
+              <span class="inline-flex items-center rounded-md bg-brand-deep px-2.5 py-1.5 text-xs font-bold uppercase tracking-wide text-white">
+                {hero.eyebrow}
+              </span>
+            </p>
+            <h1 class="reveal revealed mt-4 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl" style="--reveal-delay:.1s">
+              {hero.headline}
+            </h1>
+            <p class="reveal revealed mt-5 max-w-xl text-lg leading-relaxed text-ink-soft" style="--reveal-delay:.2s">
+              {hero.subheadline}
+            </p>
+            <div class="reveal revealed mt-8 flex flex-wrap gap-3" style="--reveal-delay:.3s">
+              <a href={ctaHref(hero.cta_primary.url)} rel="noopener" class="brand-gradient inline-flex min-h-11 items-center rounded-lg px-6 py-3 font-semibold text-white hover:opacity-90">
+                {hero.cta_primary.text}
+              </a>
+              {hero.cta_secondary && (
+                <a href={ctaHref(hero.cta_secondary.url)} class="inline-flex min-h-11 items-center rounded-lg border border-brand/30 px-6 py-3 font-semibold text-brand hover:bg-brand-wash">
+                  {hero.cta_secondary.text}
+                </a>
+              )}
+            </div>
+            {hero.note && (
+              <p class="reveal revealed mt-4 text-sm text-ink-soft" style="--reveal-delay:.4s">{hero.note}</p>
+            )}
+          </div>
+
+          <div class="relative mx-auto hidden h-[440px] w-full max-w-[460px] lg:block" aria-hidden="true">
+            <div class="absolute inset-0 overflow-hidden rounded-3xl border border-brand-wash shadow-xl shadow-brand-deep/10">
+              {hero.image ? (
+                <img src={withBase(hero.image)} alt="" class="h-full w-full object-cover" fetchpriority="high" />
+              ) : (
+                <div class="h-full w-full bg-gradient-to-br from-[#fdf3e7] via-[#f8e9d3] to-[#f0dcc2]">
+                  <div class="stripe-motif h-full w-full text-[#e4c9a4]/40" />
+                </div>
+              )}
+            </div>
+            {hero.screens[0] && (
+              <div class="animate-float absolute right-6 top-1/2 w-[190px] -translate-y-1/2 rounded-[2.1rem] border-[6px] border-ink bg-ink shadow-2xl shadow-brand-deep/30">
+                <img src={withBase(hero.screens[0])} alt="" class="w-full rounded-[1.75rem]" fetchpriority="high" />
+              </div>
+            )}
+            {hero.screens[1] && (
+              <img
+                src={withBase(hero.screens[1])}
+                alt=""
+                class="animate-float absolute left-5 top-10 w-[140px] -rotate-3 rounded-xl border border-brand-wash shadow-lg shadow-brand-deep/20"
+                style="--float-delay:.7s"
+                loading="lazy"
+              />
+            )}
+            {hero.screens[2] && (
+              <img
+                src={withBase(hero.screens[2])}
+                alt=""
+                class="animate-float absolute bottom-[-1rem] left-24 w-[140px] rotate-2 rounded-xl border border-brand-wash shadow-lg shadow-brand-deep/20"
+                style="--float-delay:1.4s"
+                loading="lazy"
+              />
+            )}
+          </div>
+        </div>
+      </section>
+    ) : (
+    /* Hero: same family as the home/solution heroes. The visual is the
+       product's first REAL screenshot in a browser frame; never a mockup. */
     <section class="relative overflow-hidden">
       <CircuitMotif />
       <div class="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:py-16 lg:grid-cols-[3fr_2fr]">
@@ -593,8 +694,9 @@ const crumbs = breadcrumbLd(
         </div>
       </div>
     </section>
+    )}
 
-    {heroMedia && (
+    {heroMedia && !hero && (
       <dialog id="hero-media-dialog" class="shot-dialog m-auto w-[min(94vw,64rem)] rounded-2xl p-0 shadow-xl backdrop:bg-brand-deep/40 backdrop:backdrop-blur-sm">
         <form method="dialog">
           <button class="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-paper/80 text-ink-soft backdrop-blur-sm hover:bg-brand-wash hover:text-brand" aria-label={S.close}>
@@ -701,7 +803,7 @@ const crumbs = breadcrumbLd(
               <h2 class="text-xl font-bold">{S.screenshots}</h2>
               {/* Slideshow (owner-directed): one stage with arrows and a thumbnail
                   strip; clicking the stage zooms the current shot in a dialog. */}
-              <div class="relative mt-4 overflow-hidden rounded-xl border border-brand-wash" data-slideshow>
+              <div class="relative mt-4 overflow-hidden rounded-xl border border-brand-wash bg-paper-dim" data-slideshow>
                 {data.screenshots.map((src, i) => (
                   <button
                     type="button"
@@ -710,7 +812,9 @@ const crumbs = breadcrumbLd(
                     class={`${i === 0 ? "block" : "hidden"} w-full cursor-zoom-in`}
                     aria-label={S.viewShotN(i + 1)}
                   >
-                    <img src={withBase(src)} alt={`${data.title} screenshot ${i + 1}`} class="w-full" loading={i === 0 ? undefined : "lazy"} />
+                    {/* Portrait phone shots keep their tall ratio, letterboxed
+                        on the dim stage, instead of blowing up to full width. */}
+                    <img src={withBase(src)} alt={`${data.title} screenshot ${i + 1}`} class="mx-auto h-auto max-h-[34rem] w-auto max-w-full" loading={i === 0 ? undefined : "lazy"} />
                   </button>
                 ))}
                 {data.screenshots.length > 1 && (
@@ -748,7 +852,7 @@ const crumbs = breadcrumbLd(
                   </button>
                 </form>
                 {data.screenshots.map((src, i) => (
-                  <img src={withBase(src)} alt={`${data.title} screenshot ${i + 1}`} data-dialog-slide={i} class={`${i === 0 ? "block" : "hidden"} w-full`} loading="lazy" />
+                  <img src={withBase(src)} alt={`${data.title} screenshot ${i + 1}`} data-dialog-slide={i} class={`${i === 0 ? "block" : "hidden"} mx-auto h-auto max-h-[85vh] w-auto max-w-full`} loading="lazy" />
                 ))}
               </dialog>
             </section>
