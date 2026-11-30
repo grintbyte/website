@@ -1,14 +1,16 @@
 ---
 import { getCollection } from "astro:content";
-import { withBase } from "../lib/paths";
+import { localeHref, type Lang } from "../lib/i18n";
 
-/** Left blog column (owner-directed, sweetcode-style): recent posts by year. */
+/** Left blog column (owner-directed, sweetcode-style): recent posts by year.
+ * Posts are per-language; the sidebar lists only the current language's. */
 interface Props {
   currentId?: string;
+  lang?: Lang;
 }
-const { currentId } = Astro.props;
+const { currentId, lang = "en" } = Astro.props;
 
-const posts = (await getCollection("posts")).sort(
+const posts = (await getCollection("posts", (p) => p.data.lang === lang)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
 const byYear = new Map<number, typeof posts>();
@@ -18,8 +20,8 @@ for (const post of posts.slice(0, 15)) {
 }
 ---
 
-<nav aria-label="Recent posts" class="sticky top-24">
-  <h2 class="font-display text-base font-bold">Recent posts</h2>
+<nav aria-label={lang === "id" ? "Artikel terbaru" : "Recent posts"} class="sticky top-24">
+  <h2 class="font-display text-base font-bold">{lang === "id" ? "Artikel terbaru" : "Recent posts"}</h2>
   {[...byYear.entries()].map(([year, entries]) => (
     <div class="mt-4">
       <p class="text-sm font-semibold text-ink">{year}</p>
@@ -27,7 +29,7 @@ for (const post of posts.slice(0, 15)) {
         {entries.map((post) => (
           <li>
             <a
-              href={withBase(`/blog/${post.id}`)}
+              href={localeHref(lang, `/blog/${post.id}`)}
               aria-current={post.id === currentId ? "page" : undefined}
               class={`block text-sm leading-snug hover:text-brand hover:underline ${post.id === currentId ? "font-semibold text-brand" : "text-ink-soft"}`}
             >

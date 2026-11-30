@@ -5,7 +5,9 @@ import { withBase } from "../../lib/paths";
 
 const contact = (await getEntry("contact", "contact"))!.data;
 const email = contact.enquiry_email || contact.email;
-const docs = (await getCollection("docs")).sort((a, b) => a.data.order - b.data.order);
+const docs = (await getCollection("docs", (d) => d.data.lang === "en")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
 
 // Group docs by the product they document; docs without one go under General.
 const groups = new Map<string, typeof docs>();

@@ -48,6 +48,28 @@ const products = defineCollection({
   }),
 });
 
+/**
+ * Indonesian product translations: one file per product, SAME FILENAME as the
+ * English file in src/content/products (the filename is the join key). Only
+ * translated fields live here; everything else (links, screenshots, price,
+ * version, category) is read from the English entry. Empty lists fall back to
+ * the English content.
+ */
+const productsId = defineCollection({
+  loader: glob({ base: "./src/content/products-id", pattern: "**/*.md" }),
+  schema: z.object({
+    // Display-only in the CMS; the English file owns the real title.
+    title: z.string().optional(),
+    short_description: z.string(),
+    features: z.array(z.string()).default([]),
+    free_vs_pro: z
+      .array(z.object({ feature: z.string(), free: z.string(), pro: z.string() }))
+      .default([]),
+    // Optional Indonesian SEO permalink; empty = same slug as the English page.
+    permalink: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).optional(),
+  }),
+});
+
 const solutions = defineCollection({
   loader: glob({ base: "./src/content/solutions", pattern: "**/*.md" }),
   schema: z.object({
@@ -105,6 +127,15 @@ const home = defineCollection({
   }),
 });
 
+// Indonesian home hero copy; flags and URLs stay in home.json.
+const homeId = defineCollection({
+  loader: file("./src/content/pages/home-id.json", { parser: singleton("home-id") }),
+  schema: z.object({
+    hero_subtitle: z.string(),
+    hero_cta_text: z.string(),
+  }),
+});
+
 const about = defineCollection({
   loader: file("./src/content/pages/about.json", { parser: singleton("about") }),
   schema: z.object({
@@ -115,6 +146,16 @@ const about = defineCollection({
     team: z
       .array(z.object({ name: z.string(), role: z.string(), photo: z.string().optional() }))
       .default([]),
+  }),
+});
+
+const aboutId = defineCollection({
+  loader: file("./src/content/pages/about-id.json", { parser: singleton("about-id") }),
+  schema: z.object({
+    intro: z.string(),
+    story: z.string(),
+    mission: z.string(),
+    values: z.array(z.object({ title: z.string(), description: z.string() })),
   }),
 });
 
@@ -149,6 +190,8 @@ const settings = defineCollection({
       .array(z.object({ label: z.string(), url: z.string() }))
       .default([]),
     footer_text: z.string(),
+    // Indonesian footer blurb; empty = the English footer_text is shown.
+    footer_text_id: z.string().default(""),
     seo: z.object({
       meta_description: z.string(),
       og_image: z.string(),
@@ -172,6 +215,8 @@ const posts = defineCollection({
     date: z.coerce.date(),
     tags: z.array(z.string()).default([]),
     cover: z.string().optional(),
+    // Posts are per-language: "en" lists on /blog, "id" on /id/blog.
+    lang: z.enum(["en", "id"]).default("en"),
   }),
 });
 
@@ -183,18 +228,23 @@ const docs = defineCollection({
     product: z.string().optional(),
     description: z.string().optional(),
     order: z.number().default(99),
+    // Docs are per-language: "en" lists on /docs, "id" on /id/docs.
+    lang: z.enum(["en", "id"]).default("en"),
   }),
 });
 
 export const collections = {
   products,
+  productsId,
   posts,
   docs,
   solutions,
   projects,
   testimonials,
   home,
+  homeId,
   about,
+  aboutId,
   contact,
   settings,
 };

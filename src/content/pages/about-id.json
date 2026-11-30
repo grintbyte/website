@@ -1,0 +1,19 @@
+{
+  "intro": "GrintByte adalah studio produk digital. Kami merancang dan membangun produk software mandiri, ekstensi, dan platform integrasi untuk sistem yang sudah diandalkan bisnis modern.",
+  "story": "GrintByte berangkat dari satu pengamatan sederhana: kebanyakan bisnis tidak butuh platform baru, mereka butuh platform yang sudah dipakai untuk bisa berbuat lebih. Karena itu, alih-alih menawarkan penemuan ulang, kami membangun bagian yang hilang: plugin WordPress, aplikasi Shopify, modul Odoo, ekstensi browser, atau platform mandiri yang menghubungkan semuanya.",
+  "mission": "Menghadirkan ekstensi dan platform software yang andal dan digarap serius, terjangkau untuk bisnis sebesar apa pun.",
+  "values": [
+    {
+      "title": "Rilis yang benar-benar jalan",
+      "description": "Ukuran selesainya sebuah produk adalah berjalan stabil di produksi, bukan tampil bagus saat demo."
+    },
+    {
+      "title": "Mengikuti aturan platform",
+      "description": "Kami mengikuti konvensi tiap ekosistem: standar coding WordPress, persyaratan aplikasi Shopify, struktur modul Odoo, supaya produk kami tetap aman saat upgrade."
+    },
+    {
+      "title": "Bahasa yang lugas",
+      "description": "Dokumentasi, harga, dan keterbatasan ditulis dengan jelas. Tidak ada klaim karangan, tidak ada angka yang dilebihkan."
+    }
+  ]
+}

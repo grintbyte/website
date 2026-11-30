@@ -1,0 +1,67 @@
+---
+import { getEntry } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { localeHref } from "../../lib/i18n";
+
+const contact = (await getEntry("contact", "contact"))!.data;
+const email = contact.enquiry_email || contact.email;
+---
+
+<BaseLayout
+  title="Bantuan"
+  description="Cara mendapatkan bantuan untuk produk GrintByte: dokumentasi, panduan bawaan, dan dukungan langsung lewat email."
+  lang="id"
+>
+  <section class="mx-auto max-w-3xl px-4 py-12 sm:py-16">
+    <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Bantuan</h1>
+    <p class="mt-3 text-base leading-relaxed text-ink-soft">
+      Menemui kendala? Berikut semua jalur bantuannya, dari yang paling cepat.
+    </p>
+
+    <div class="mt-10 space-y-6">
+      <section class="rounded-xl border border-brand-wash p-6">
+        <h2 class="text-lg font-bold">1. Panduan How-To bawaan</h2>
+        <p class="mt-2 leading-relaxed text-ink-soft">
+          Setiap plugin GrintByte membawa tab How-To langsung di halaman pengaturannya, mencakup
+          pemasangan dan tiap opsi. Ini jawaban tercepat karena sudah terpasang di situs Anda.
+        </p>
+      </section>
+
+      <section class="rounded-xl border border-brand-wash p-6">
+        <h2 class="text-lg font-bold">2. Dokumentasi</h2>
+        <p class="mt-2 leading-relaxed text-ink-soft">
+          Panduan dan referensi per produk ada
+          di <a href={localeHref("id", "/docs")} class="text-brand hover:underline">dokumentasi</a>.
+        </p>
+      </section>
+
+      <section class="rounded-xl border border-brand-wash p-6">
+        <h2 class="text-lg font-bold">3. Email ke pengembang</h2>
+        <p class="mt-2 leading-relaxed text-ink-soft">
+          Kirim email ke <a href={`mailto:${email}`} class="text-brand hover:underline">{email}</a> dengan
+          nama produk, hasil yang Anda harapkan, apa yang terjadi, serta versi WordPress dan PHP
+          Anda. Screenshot sangat membantu. Yang menjawab adalah orang yang menulis kodenya sendiri.
+        </p>
+        <p class="mt-2 leading-relaxed text-ink-soft">
+          Kami menjawab pada jam kerja, {contact.working_hours}. Pemegang lisensi Pro mendapat
+          prioritas.
+        </p>
+      </section>
+
+      <section class="rounded-xl border border-brand-wash p-6">
+        <h2 class="text-lg font-bold">4. Discord</h2>
+        <p class="mt-2 leading-relaxed text-ink-soft">
+          Halaman pengaturan tiap plugin mencantumkan Discord pengembang untuk pertanyaan singkat
+          dan tindak lanjut.
+        </p>
+      </section>
+    </div>
+
+    <p class="mt-10 text-sm leading-relaxed text-ink-soft">
+      Ada masalah dengan pembelian? Lihat
+      halaman <a href={localeHref("id", "/refunds")} class="text-brand hover:underline">kebijakan refund</a>. Menemukan
+      celah keamanan? Buka
+      halaman <a href={localeHref("id", "/security")} class="text-brand hover:underline">keamanan</a>.
+    </p>
+  </section>
+</BaseLayout>

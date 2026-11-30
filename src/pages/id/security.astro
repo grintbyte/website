@@ -1,0 +1,63 @@
+---
+import { getEntry } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const contact = (await getEntry("contact", "contact"))!.data;
+const email = contact.enquiry_email || contact.email;
+---
+
+<BaseLayout
+  title="Keamanan"
+  description="Cara melaporkan celah keamanan pada produk GrintByte atau pada situs ini."
+  lang="id"
+>
+  <article class="mx-auto max-w-3xl px-4 py-12 sm:py-16">
+    <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Keamanan</h1>
+    <p class="mt-3 text-base leading-relaxed text-ink-soft">
+      Kami menanggapi laporan keamanan dengan serius dan berterima kasih kepada siapa pun yang
+      melapor secara bertanggung jawab.
+    </p>
+
+    <div class="prose-grint mt-8 space-y-8 text-base leading-relaxed">
+      <section>
+        <h2 class="text-xl font-bold">Ke mana melapor</h2>
+        <p class="mt-3">
+          Menemukan celah keamanan di salah satu plugin kami, atau di situs ini? Kirim email
+          ke <a href={`mailto:${email}`} class="text-brand underline">{email}</a> dengan kata
+          "Security" pada subjeknya. Sertakan nama produk beserta versinya, langkah untuk
+          mereproduksi, dan proof of concept bila ada.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold">Yang kami minta</h2>
+        <ul class="mt-3 list-disc space-y-2 pl-5">
+          <li>Uji hanya pada situs, akun, dan data milik Anda sendiri.</li>
+          <li>Jangan menjalankan uji denial-of-service, spam, atau social engineering terhadap kami maupun pengguna kami.</li>
+          <li>Akses, ubah, atau simpan data seminimal mungkin, sebatas untuk membuktikan temuan.</li>
+          <li>Beri kami waktu merilis perbaikan sebelum temuan diumumkan ke publik.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold">Biasanya tidak kami terima</h2>
+        <ul class="mt-3 list-disc space-y-2 pl-5">
+          <li>Keluaran scanner otomatis tanpa proof of concept yang berfungsi.</li>
+          <li>Header keamanan atau record autentikasi email yang hilang, tanpa eksploitasi yang terbukti.</li>
+          <li>Temuan yang sejak awal membutuhkan perangkat yang sudah diretas atau kredensial curian.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold">Yang bisa Anda harapkan</h2>
+        <p class="mt-3">
+          Kami berusaha merespons setiap laporan dalam 5 hari kerja, mengabari perkembangan selama
+          perbaikan berjalan, dan mencantumkan nama Anda saat perbaikannya rilis bila Anda
+          berkenan. Kami tidak menjalankan program bug bounty berbayar, dan kami tidak akan
+          menempuh jalur hukum terhadap riset yang dilakukan dengan iktikad baik sesuai aturan di
+          atas.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

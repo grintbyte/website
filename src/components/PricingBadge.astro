@@ -1,4 +1,6 @@
 ---
+import type { Lang } from "../lib/i18n";
+
 /**
  * Functional badge (R-09): communicates a real attribute, the pricing model,
  * at catalog-scan time. Plain tint, no glow, no border stacking.
@@ -6,15 +8,20 @@
 interface Props {
   pricing_type: "Free" | "Freemium" | "Paid";
   price?: string;
+  lang?: Lang;
 }
-const { pricing_type, price } = Astro.props;
+const { pricing_type, price, lang = "en" } = Astro.props;
 const tint = {
   Free: "bg-brand-wash text-brand-deep",
   Freemium: "bg-brand-wash text-brand-deep",
   Paid: "bg-brand text-white",
 }[pricing_type];
+
+const typeLabel =
+  lang === "id" ? { Free: "Gratis", Freemium: "Freemium", Paid: "Berbayar" }[pricing_type] : pricing_type;
+const text = price ? (lang === "id" ? price.replace(/one-time/i, "sekali bayar") : price) : typeLabel;
 ---
 
 <span class={`inline-flex shrink-0 items-center rounded-md px-2 py-1 text-xs font-semibold ${tint}`}>
-  {price ?? pricing_type}
+  {text}
 </span>

@@ -1,6 +1,7 @@
 ---
 import { getEntry } from "astro:content";
 import { withBase } from "../lib/paths";
+import { stripBase, togglePath, type Lang } from "../lib/i18n";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
@@ -15,11 +16,36 @@ interface Props {
   ogType?: string;
   /** Extra JSON-LD objects for this page (Organization is added on every page). */
   jsonLd?: object[];
+  /** Page language; Indonesian pages live under /id/. */
+  lang?: Lang;
+  /** Path of this page in the other language (no base, no /id toggle applied).
+   * Defaults to the same path with the /id prefix toggled. */
+  altPath?: string;
+  /** Set false on pages without a true 1:1 translation (e.g. blog posts):
+   * the language switcher still works via altPath, but no hreflang is emitted. */
+  hreflangs?: boolean;
 }
 
 const settings = (await getEntry("settings", "site"))!.data;
 const contact = (await getEntry("contact", "contact"))!.data;
-const { title, description = settings.seo.meta_description, ogImage, ogType = "website", jsonLd = [] } = Astro.props;
+const {
+  title,
+  description = settings.seo.meta_description,
+  ogImage,
+  ogType = "website",
+  jsonLd = [],
+  lang = "en",
+  altPath: altPathProp,
+  hreflangs = true,
+} = Astro.props;
+
+const pagePath = stripBase(Astro.url.pathname);
+const altPath = altPathProp ?? togglePath(lang, pagePath);
+// Directory-format build: every page URL ends with a slash; keep the
+// alternates consistent with the canonical.
+const slashed = (p: string) => (p.endsWith("/") ? p : `${p}/`);
+const enUrl = new URL(withBase(slashed(lang === "en" ? pagePath : altPath)), Astro.site);
+const idUrl = new URL(withBase(slashed(lang === "id" ? pagePath : altPath)), Astro.site);
 
 const pageTitle = title === settings.site_title ? `${settings.site_title} | ${settings.tagline}` : `${title} | ${settings.site_title}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -49,13 +75,20 @@ const organizationLd = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {hreflangs && (
+      <>
+        <link rel="alternate" hreflang="en" href={enUrl} />
+        <link rel="alternate" hreflang="id" href={idUrl} />
+        <link rel="alternate" hreflang="x-default" href={enUrl} />
+      </>
+    )}
 
     <link rel="icon" href={withBase("/favicon.ico")} sizes="32x32" />
     <link rel="icon" type="image/png" sizes="32x32" href={withBase("/favicon-32x32.png")} />
@@ -117,12 +150,12 @@ const organizationLd = {
       href="#main"
       class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-white"
     >
-      Skip to content
+      {lang === "id" ? "Langsung ke konten" : "Skip to content"}
     </a>
-    <Header />
+    <Header lang={lang} altHref={withBase(altPath)} />
     <main id="main" class="flex-1">
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} />
   </body>
 </html>

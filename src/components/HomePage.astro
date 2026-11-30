@@ -1,0 +1,333 @@
+---
+import { getCollection, getEntry } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "./SectionHeading.astro";
+import ProductCard from "./ProductCard.astro";
+import Icon from "./Icon.astro";
+import CircuitMotif from "./CircuitMotif.astro";
+import { withBase } from "../lib/paths";
+import { localeHref, type Lang } from "../lib/i18n";
+import { CATEGORIES, catText } from "../lib/categories";
+
+/** Shared body of / and /id/ (the home page). Section toggles and CTA URLs
+ * live in home.json; the Indonesian hero copy comes from home-id.json. */
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const href = (path: string) => localeHref(lang, path);
+
+const home = (await getEntry("home", "home"))!.data;
+const homeId = (await getEntry("homeId", "home-id"))?.data;
+const settings = (await getEntry("settings", "site"))!.data;
+const products = await getCollection("products");
+const transMap = new Map((await getCollection("productsId")).map((t) => [t.id, t]));
+const featured = products.filter((p) => p.data.featured).slice(0, 4);
+const solutions = (await getCollection("solutions")).sort((a, b) => a.data.order - b.data.order);
+const testimonials = await getCollection("testimonials");
+
+const S =
+  lang === "id"
+    ? {
+        description:
+          "GrintByte adalah studio produk digital yang membangun plugin WordPress, aplikasi Shopify, tool AI, modul Odoo dan Dolibarr, ekstensi Chrome, dan platform software mandiri.",
+        heroSubtitle: homeId?.hero_subtitle ?? home.hero_subtitle,
+        heroCta: homeId?.hero_cta_text || home.hero_primary_cta.text,
+        orbitAria: "Kategori produk mengelilingi logo GrintByte",
+        weBuildFor: "Kami membangun untuk:",
+        platformsAria: "Platform yang kami dukung",
+        byPlatformTitle: "Produk per platform",
+        byPlatformLead: "Setiap produk hidup di ekosistem yang sudah Anda pakai. Pilih milik Anda.",
+        comingSoon: "Segera hadir",
+        productCount: (n: number) => `${n} produk`,
+        browseFull: "Lihat katalog lengkap",
+        featuredTitle: "Produk unggulan",
+        featuredLead: "Beberapa produk yang paling sering kami rawat dan pakai sendiri.",
+        solutionsTitle: "Solusi, saat satu produk saja tidak cukup",
+        solutionsLead: "Sebagian masalah butuh tim, bukan unduhan. Ini layanan di balik produk kami.",
+        numbersAria: "Angka",
+        testimonialsTitle: "Kata klien",
+      }
+    : {
+        description: undefined,
+        heroSubtitle: home.hero_subtitle,
+        heroCta: home.hero_primary_cta.text,
+        orbitAria: "Product categories around the GrintByte mark",
+        weBuildFor: "We build for:",
+        platformsAria: "Platforms we build for",
+        byPlatformTitle: "Products by platform",
+        byPlatformLead: "Every product lives inside an ecosystem you already use. Pick yours.",
+        comingSoon: "Coming soon",
+        productCount: (n: number) => `${n} ${n === 1 ? "product" : "products"}`,
+        browseFull: "Browse the full catalog",
+        featuredTitle: "Featured products",
+        featuredLead: "A few of the products our team maintains and uses most.",
+        solutionsTitle: "Solutions, when a product is not enough",
+        solutionsLead: "Some problems need a team, not a download. These are the services behind our products.",
+        numbersAria: "Numbers",
+        testimonialsTitle: "What clients say",
+      };
+
+const countByCategory = Object.fromEntries(
+  CATEGORIES.map((c) => [c.slug, products.filter((p) => p.data.category === c.label).length]),
+);
+
+// Platforms strip: typographic chips, not redrawn third-party logos (R-23).
+const platforms = ["WordPress", "Shopify", "Odoo", "Dolibarr", "Chrome", "AI APIs"];
+
+// Official platform logos supplied by the owner (nominative use, not redrawn).
+// Wordmark-shaped logos replace the icon box and carry only the type word.
+const platformLogos: Record<string, { src: string; wordmark?: true }> = {
+  "wordpress-plugins": { src: "/images/platforms/wordpress.png" },
+  "shopify-apps": { src: "/images/platforms/shopify.png" },
+  "chrome-extensions": { src: "/images/platforms/chrome.png" },
+  "odoo-apps": { src: "/images/platforms/odoo.png", wordmark: true },
+  "dolibarr-modules": { src: "/images/platforms/dolibarr.png", wordmark: true },
+};
+---
+
+<!--
+  Hero: one focal point (the headline), the gradient reserved for one
+  accent word and the primary CTA, stripe motif echoing the logo.
+-->
+<BaseLayout title={settings.site_title} description={S.description} lang={lang}>
+  <section class="relative overflow-hidden">
+    <CircuitMotif />
+    <div class="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:py-20 lg:grid-cols-2 lg:py-24">
+      <div>
+        <p class="reveal revealed font-display text-sm font-bold text-brand">{settings.tagline}</p>
+        <h1 class="reveal revealed mt-3 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl" style="--reveal-delay:.1s">
+          {lang === "id" ? (
+            <>Software yang pas dengan <span class="brand-gradient-text">platform yang sudah Anda jalankan</span></>
+          ) : (
+            <>Software that fits the <span class="brand-gradient-text">platforms you already run</span></>
+          )}
+        </h1>
+        <p class="reveal revealed mt-5 max-w-xl text-lg leading-relaxed text-ink-soft" style="--reveal-delay:.2s">{S.heroSubtitle}</p>
+        <div class="reveal revealed mt-8 flex flex-wrap gap-3" style="--reveal-delay:.3s">
+          <a
+            href={href(home.hero_primary_cta.url)}
+            class="brand-gradient inline-flex min-h-11 items-center rounded-lg px-6 py-3 font-semibold text-white hover:opacity-90"
+          >
+            {S.heroCta}
+          </a>
+          {home.hero_secondary_cta.text && (
+            <a
+              href={href(home.hero_secondary_cta.url)}
+              class="inline-flex min-h-11 items-center rounded-lg border border-brand/30 px-6 py-3 font-semibold text-brand hover:bg-brand-wash"
+            >
+              {home.hero_secondary_cta.text}
+            </a>
+          )}
+        </div>
+      </div>
+
+      <!-- Orbital hero visual: the logo sphere ringed by the 7 product
+           categories. Chips are real links to their category pages. -->
+      <div class="relative mx-auto hidden h-[430px] w-full max-w-[520px] lg:block" aria-label={S.orbitAria}>
+        <div class="orbit-ring absolute left-1/2 top-1/2 h-[310px] w-[310px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand/15" aria-hidden="true"></div>
+        <div class="orbit-ring absolute left-1/2 top-1/2 h-[400px] w-[400px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-brand/10 [animation-direction:reverse]" aria-hidden="true"></div>
+        <div class="absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-light/15 blur-2xl" aria-hidden="true"></div>
+        <img
+          src={withBase("/images/brand/grintbyte-thumb-sm.png")}
+          alt=""
+          width="170"
+          height="170"
+          class="animate-float absolute left-1/2 top-1/2 h-[170px] w-[170px] -translate-x-1/2 -translate-y-1/2 object-contain"
+          fetchpriority="high"
+        />
+        {CATEGORIES.slice(0, 7).map((c, i) => {
+          const pos = [
+            "left-0 top-[9%]",
+            "left-[56%] top-0",
+            "right-0 top-[13%]",
+            "left-0 top-[46%]",
+            "right-0 top-[48%]",
+            "bottom-[4%] left-[7%]",
+            "bottom-0 right-[9%]",
+          ][i];
+          const logo = platformLogos[c.slug];
+          const label = catText(c, lang).label;
+          return (
+            <a
+              href={href(`/products/${c.slug}`)}
+              aria-label={label}
+              class={`animate-float absolute ${pos} flex items-center gap-2.5 rounded-xl border border-brand-wash bg-paper/90 px-3.5 py-2.5 shadow-md shadow-brand-deep/8 backdrop-blur-sm transition-colors hover:border-brand/40 hover:text-brand`}
+              style={`--float-delay:${(i * 0.7).toFixed(1)}s`}
+            >
+              {logo?.wordmark ? (
+                <img src={withBase(logo.src)} alt="" class="h-4 w-auto" loading="lazy" />
+              ) : logo ? (
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-wash">
+                  <img src={withBase(logo.src)} alt="" class="h-5 w-5 object-contain" loading="lazy" />
+                </span>
+              ) : (
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-wash text-brand">
+                  <Icon name={c.icon} class="h-4.5 w-4.5" />
+                </span>
+              )}
+              <span class="text-xs font-semibold">
+                {/* Wordmark logos already say the brand name, so the chip text
+                    keeps only the type word (Apps/Modules, Aplikasi/Modul). */}
+                {logo?.wordmark
+                  ? lang === "id"
+                    ? label.split(" ")[0]
+                    : c.label.split(" ").slice(1).join(" ")
+                  : label}
+              </span>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+<!--
+  Platform strip: typographic chips (real platform names, no fabricated logo bar)
+-->
+
+  <section class="border-y border-brand-wash bg-paper-dim" aria-label={S.platformsAria}>
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-6">
+      <p class="text-sm font-semibold text-ink-soft">{S.weBuildFor}</p>
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        <!--
+          Category grid
+        -->
+        {platforms.map((p) => (
+          <li class="font-display text-sm font-bold text-ink">{p}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="reveal mx-auto max-w-6xl px-4 py-16 sm:py-20">
+    <SectionHeading
+      title={S.byPlatformTitle}
+      lead={S.byPlatformLead}
+    />
+    <ul class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {CATEGORIES.map((c) => (
+        <li>
+          <a
+            href={href(`/products/${c.slug}`)}
+            class="group flex h-full min-h-11 items-start gap-4 rounded-xl border border-brand-wash p-5 transition-colors hover:border-brand/40 hover:bg-paper-dim"
+          >
+            <span class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-wash text-brand">
+              <Icon name={c.icon} class="h-5.5 w-5.5" />
+            </span>
+            <span>
+              <span class="block font-bold group-hover:text-brand">{catText(c, lang).label}</span>
+              <span class="mt-1 block text-sm leading-snug text-ink-soft">{catText(c, lang).blurb}</span>
+              <span class="mt-2 block text-xs font-semibold text-brand">
+                {countByCategory[c.slug] === 0 ? S.comingSoon : S.productCount(countByCategory[c.slug])}
+              </span>
+            </span>
+          </a>
+        </li>
+      ))}
+      <li>
+        <a
+          href={href("/products")}
+          class="flex h-full min-h-28 items-center justify-center rounded-xl border border-dashed border-brand/40 p-5 font-semibold text-brand hover:bg-brand-wash"
+        >
+          {S.browseFull}
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  {home.show_featured && featured.length > 0 && (
+    <section class="bg-paper-dim">
+      <div class="reveal mx-auto max-w-6xl px-4 py-16 sm:py-20">
+        <SectionHeading
+          title={S.featuredTitle}
+          lead={S.featuredLead}
+        />
+        <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {featured.map((p) => (
+            <ProductCard product={p} lang={lang} trans={transMap.get(p.id)} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!--
+    Solutions: numbered rows, a deliberately different composition from
+    the two card grids above (RHYTHM 2: one clear break per page).
+    Hidden for now (show_solutions: false); the solution pages themselves are
+    parked and English-only, so these links stay un-prefixed.
+  -->
+  {home.show_solutions && (
+    <section class="reveal mx-auto max-w-6xl px-4 py-16 sm:py-20">
+      <SectionHeading
+        title={S.solutionsTitle}
+        lead={S.solutionsLead}
+      />
+      <ol class="mt-10 divide-y divide-brand-wash border-y border-brand-wash">
+        {solutions.map((s, i) => (
+          <li>
+            <a
+              href={withBase(`/solutions/${s.id}`)}
+              class="group grid min-h-11 gap-2 py-6 sm:grid-cols-[3rem_16rem_1fr] sm:items-baseline sm:gap-6"
+            >
+              <span class="font-display text-sm font-bold text-brand" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 class="font-display text-lg font-bold group-hover:text-brand">{s.data.title}</h3>
+              <p class="text-sm leading-relaxed text-ink-soft">{s.data.short_description}</p>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
+
+  {home.show_stats && home.stats.length > 0 && (
+    <section class="mx-auto max-w-6xl px-4 pb-16" aria-label={S.numbersAria}>
+      <dl class="grid grid-cols-2 gap-6 sm:grid-cols-4">
+        {home.stats.map((s) => (
+          <div class="rounded-xl border border-brand-wash p-6">
+            <dd class="font-display text-3xl font-extrabold text-brand">{s.value}</dd>
+            <dt class="mt-1 text-sm text-ink-soft">{s.label}</dt>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )}
+
+  {home.show_testimonials && testimonials.length > 0 && (
+    <section class="bg-paper-dim">
+      <div class="mx-auto max-w-6xl px-4 py-16 sm:py-20">
+        <SectionHeading title={S.testimonialsTitle} />
+        <div class="mt-10 grid gap-4 md:grid-cols-3">
+          {testimonials.map((t) => (
+            <figure class="rounded-xl border border-brand-wash bg-paper p-6">
+              <blockquote class="text-sm leading-relaxed">“{t.data.quote}”</blockquote>
+              <figcaption class="mt-4 text-sm">
+                <span class="font-semibold">{t.data.name}</span>
+                <span class="block text-ink-soft">{t.data.company}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+</BaseLayout>
+
+<script>
+  // Reveal sections as they scroll into view; hero elements ship pre-revealed.
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.classList.add("revealed");
+          io.unobserve(e.target);
+        }
+      }
+    },
+    { threshold: 0.12 },
+  );
+  document.querySelectorAll(".reveal:not(.revealed)").forEach((el) => io.observe(el));
+</script>

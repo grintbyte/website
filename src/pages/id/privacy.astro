@@ -1,0 +1,87 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+// Indonesian translation of the owner's locked English draft (/privacy).
+// The English page is the reference text; owner review of this translation is
+// pending. Keep the two in sync when either changes.
+const updated = "9 Oktober 2026";
+---
+
+<BaseLayout
+  title="Kebijakan Privasi"
+  description="Data apa yang dikumpulkan GrintByte saat Anda memakai situs ini, untuk apa, dan cara menghubungi kami soal itu."
+  lang="id"
+>
+  <article class="mx-auto max-w-3xl px-4 py-12 sm:py-16">
+    <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Kebijakan Privasi</h1>
+    <p class="mt-3 text-sm text-ink-soft">Terakhir diperbarui: {updated}</p>
+
+    <div class="prose-grint mt-8 space-y-8 text-base leading-relaxed">
+      <section>
+        <h2 class="text-xl font-bold">Versi Singkat</h2>
+        <p class="mt-3">
+          Situs ini mengumpulkan data sesedikit mungkin. Kami tidak memakai pelacak iklan pihak
+          ketiga, tidak memasang cookie pelacak, dan tidak ada data yang dijual atau dibagikan
+          untuk kepentingan pemasaran. Informasi pribadi yang kami terima terbatas pada apa yang
+          Anda kirim melalui formulir kontak atau saat membeli lisensi software, dan hanya dipakai
+          untuk melayani Anda serta mengirimkan produk digital Anda.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold">Pembelian dan Pembayaran</h2>
+        <p class="mt-3">
+          Seluruh pemrosesan pesanan, penerimaan pembayaran, dan pengiriman produk digital
+          ditangani langsung oleh Merchant of Record kami, <em>Lemon Squeezy</em> (Lemon Squeezy, LLC).
+        </p>
+        <p class="mt-3">
+          Informasi pembayaran yang sensitif (seperti nomor kartu kredit atau detail tagihan)
+          dikirim langsung ke Lemon Squeezy dan tidak pernah melewati atau tersimpan di server
+          kami. Lemon Squeezy memproses transaksi secara aman dan hanya memberi kami data
+          operasional yang diperlukan untuk mengirim dan mengelola lisensi software Anda (seperti
+          nama, alamat email, nomor referensi pesanan, dan item yang dibeli). Selengkapnya,
+          silakan baca <a href="https://www.lemonsqueezy.com/privacy" rel="noopener" class="text-brand underline">Kebijakan Privasi Lemon Squeezy</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold">Formulir Kontak</h2>
+        <p class="mt-3">
+          Saat Anda mengirim pertanyaan, kami mengumpulkan nama, alamat email, nama perusahaan
+          (opsional), dan isi pesan, semata-mata untuk membantu dan menjawab pertanyaan Anda.
+          Pesan Anda diteruskan ke tim kami dan tercatat secara aman di sistem cloud administratif
+          kami agar tindak lanjutnya terjaga. Kami tidak pernah memasukkan kontak Anda ke daftar
+          pemasaran atau newsletter tanpa persetujuan opt-in yang eksplisit dari Anda.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold">Hosting dan Log Server</h2>
+        <p class="mt-3">
+          Situs ini berjalan di infrastruktur cloud pihak ketiga. Saat Anda menjelajah situs,
+          server hosting dapat mencatat log akses standar secara otomatis. Data teknis ini bisa
+          mencakup alamat IP, jenis browser, sistem operasi, URL perujuk, serta tanggal dan waktu
+          akses. Log tersebut dipakai semata untuk diagnostik performa teknis, stabilitas
+          jaringan, dan pemantauan keamanan, dan tidak digabungkan dengan informasi apa pun yang
+          dapat mengidentifikasi Anda secara pribadi.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold">Penyimpanan Data dan Hak Anda</h2>
+        <p class="mt-3">
+          Kami menyimpan korespondensi pelanggan dan pertanyaan dukungan hanya selama diperlukan
+          untuk menangani permintaan Anda, mengelola perpanjangan lisensi produk, dan memenuhi
+          kewajiban administratif atau hukum.
+        </p>
+        <p class="mt-3">
+          Bila Anda ingin mengetahui informasi apa yang kami simpan tentang Anda, atau meminta
+          penghapusannya, hubungi kami
+          di <em><a href="mailto:team@grintbyte.com" class="text-brand underline">team@grintbyte.com</a></em> (atau <a href="mailto:grintbyte@gmail.com" class="text-brand underline">grintbyte@gmail.com</a>),
+          dan permintaan Anda akan segera kami penuhi. Setiap pembaruan kebijakan ini akan dimuat
+          di halaman ini dengan tanggal revisi di bagian atas.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,144 @@
+---
+import { getEntry } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { localeHref } from "../../lib/i18n";
+
+// Indonesian translation of the owner's Terms of Service draft (/terms).
+// Owner review of this translation is pending; keep both pages in sync.
+const contact = (await getEntry("contact", "contact"))!.data;
+const email = contact.enquiry_email || contact.email;
+const updated = "9 Oktober 2026";
+---
+
+<BaseLayout
+  title="Ketentuan Layanan"
+  description="Ketentuan yang berlaku saat Anda memakai situs ini atau membeli produk GrintByte."
+  lang="id"
+>
+  <article class="mx-auto max-w-3xl px-4 py-12 sm:py-16">
+    <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Ketentuan layanan</h1>
+    <p class="mt-3 text-sm text-ink-soft">Terakhir diperbarui: {updated}</p>
+
+    <div class="prose-grint mt-8 space-y-8 text-base leading-relaxed">
+      <p>
+        Selamat datang di GrintByte ("kami"). Dengan mengakses situs kami, membeli lisensi
+        software kami, atau mengunduh produk digital kami, Anda setuju untuk terikat pada
+        Ketentuan Layanan ini.
+      </p>
+
+      <section>
+        <h2 class="text-xl font-bold">1. Sifat produk</h2>
+        <p class="mt-3">
+          GrintByte adalah studio software digital yang menyediakan software siap pakai, ekstensi,
+          plugin digital, dan komponen software. Kami menjual lisensi digital untuk produk
+          software jadi yang dikirim secara elektronik.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold">2. Merchant of Record (Lemon Squeezy)</h2>
+        <p class="mt-3">
+          Pemrosesan pesanan, penyelesaian pembayaran, dan kepatuhan pajak kami difasilitasi oleh
+          Merchant of Record kami, Lemon Squeezy (Lemon Squeezy, LLC). Saat Anda membeli lisensi
+          dari GrintByte:
+        </p>
+        <ul class="mt-3 list-disc space-y-2 pl-5">
+          <li>Lemon Squeezy bertindak sebagai reseller resmi dan Merchant of Record untuk transaksi tersebut.</li>
+          <li>
+            Detail pembayaran Anda diproses di bawah <a href="https://www.lemonsqueezy.com/terms" rel="noopener" class="text-brand underline">Ketentuan Layanan</a> dan <a href="https://www.lemonsqueezy.com/privacy" rel="noopener" class="text-brand underline">Kebijakan Privasi</a> Lemon Squeezy.
+          </li>
+          <li>
+            Penagihan, penghitungan pajak setempat (PPN/GST/Sales Tax), dan keamanan pemrosesan
+            pembayaran dikelola oleh Lemon Squeezy.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold">3. Lisensi dan penggunaan software</h2>
+        <p class="mt-3">GrintByte mendistribusikan software dengan model lisensi ganda yang bertingkat:</p>
+        <ul class="mt-3 list-disc space-y-2 pl-5">
+          <li>
+            <strong>Versi Free / Basic:</strong> sejumlah produk software atau edisi lite
+            disediakan gratis, dengan elemen kode sumber yang tunduk pada lisensi open source
+            (seperti GPL untuk kode yang kompatibel dengan WordPress) atau ketentuan komunitas
+            yang permisif.
+          </li>
+          <li>
+            <strong>Lisensi Pro / Komersial:</strong> fitur premium, aset proprietary (termasuk
+            komponen frontend, styling, dan logika sisi klien), pembaruan software otomatis, dan
+            dukungan pelanggan resmi dilisensikan di bawah lisensi komersial yang bersifat
+            proprietary.
+          </li>
+          <li>
+            <strong>Cakupan lisensi:</strong> lisensi Pro yang sah memberi Anda hak non-eksklusif
+            dan tidak dapat dipindahtangankan untuk mengaktifkan dan memakai fitur premium pada
+            jumlah domain atau platform sesuai paket pembelian Anda (seperti Single Site,
+            Multi-Site, atau Agency License).
+          </li>
+          <li>
+            <strong>Pembatasan:</strong> Anda tidak diperkenankan menjual kembali,
+            mensublisensikan, menyewakan, atau mendistribusikan ulang kunci lisensi proprietary
+            GrintByte maupun paket software premium tanpa izin tertulis sebelumnya.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold">4. Pengiriman digital</h2>
+        <p class="mt-3">
+          Seluruh paket software dan kunci lisensi dikirim secara elektronik dan otomatis setelah
+          pembayaran terkonfirmasi. Anda akan langsung menerima tautan unduhan di layar serta
+          email konfirmasi otomatis yang berisi kredensial lisensi Anda.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold">5. Pembaruan produk dan dukungan teknis</h2>
+        <ul class="mt-3 list-disc space-y-2 pl-5">
+          <li>
+            Lisensi yang aktif memberi Anda akses ke pembaruan produk dan dukungan teknis selama
+            masa lisensi yang tercantum saat checkout.
+          </li>
+          <li>
+            Dukungan teknis mencakup perbaikan bug, pembaruan kompatibilitas software, dan
+            panduan pemasangan untuk software sebagaimana adanya. Dukungan tidak mencakup
+            pengerjaan kustom, konflik plugin pihak ketiga yang tidak terverifikasi dan di luar
+            kendali kami, atau penanganan masalah lingkungan server.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold">6. Garansi dan tanggung jawab</h2>
+        <p class="mt-3">
+          Software kami disediakan "sebagaimana adanya" dan "sebagaimana tersedia", tanpa jaminan
+          apa pun, baik tersurat maupun tersirat. Meskipun produk kami diuji secara menyeluruh
+          terhadap rilis platform standar, GrintByte tidak menjamin software bebas dari kesalahan
+          atau berjalan tanpa gangguan pada setiap konfigurasi server dan lingkungan pihak ketiga.
+          GrintByte tidak bertanggung jawab atas kerugian langsung, tidak langsung, insidental,
+          maupun konsekuensial yang timbul dari penggunaan atau ketidakmampuan menggunakan produk
+          kami. Tidak ada bagian dari pasal ini yang membatasi janji
+          dalam <a href={localeHref("id", "/refunds")} class="text-brand underline">kebijakan refund</a> kami atau hak
+          yang diberikan hukum negara Anda dan tidak boleh dibatasi.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold">7. Perubahan ketentuan</h2>
+        <p class="mt-3">
+          Kami berhak merevisi Ketentuan Layanan ini sewaktu-waktu. Setiap perubahan akan dimuat
+          di halaman ini dengan tanggal pembaruan.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold">8. Kontak</h2>
+        <p class="mt-3">
+          Untuk pertanyaan mengenai ketentuan ini, hubungi kami
+          di <a href={`mailto:${email}`} class="text-brand underline">{email}</a>.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

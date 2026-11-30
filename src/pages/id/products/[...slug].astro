@@ -1,0 +1,14 @@
+---
+import ProductsRoute from "../../../components/ProductsRoute.astro";
+import { productStaticPaths, type ProductsRouteProps } from "../../../lib/productRoutes";
+
+// Indonesian mirror of src/pages/products/[...slug].astro. Content comes from
+// the products-id translation files; missing fields fall back to English.
+export async function getStaticPaths() {
+  return productStaticPaths("id");
+}
+
+type Props = ProductsRouteProps;
+---
+
+<ProductsRoute {...Astro.props} lang="id" />

@@ -96,6 +96,35 @@ collections:
         default: Available
       - { name: body, label: Description, widget: markdown }
 
+  # Terjemahan produk ke bahasa Indonesia. Nama file HARUS sama persis dengan
+  # file produk versi Inggris (mis. bytepopup.md); file itulah kuncinya.
+  # Field yang kosong otomatis memakai konten versi Inggris.
+  - name: products_id
+    label: "Products (Bahasa Indonesia)"
+    folder: src/content/products-id
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - { name: title, label: "Title (hanya untuk tampilan di CMS)", widget: string, required: false, hint: "Samakan dengan nama produknya. Nama FILE harus sama dengan file produk versi Inggris." }
+      - { name: permalink, label: "Permalink Indonesia (URL slug)", widget: string, required: false, pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "huruf kecil, angka, dan tanda hubung saja"], hint: "Slug khusus untuk halaman /id/ (keyword SEO bahasa Indonesia). Kosongkan untuk memakai slug versi Inggris." }
+      - { name: short_description, label: "Deskripsi singkat (ID)", widget: text }
+      - name: features
+        label: "Fitur (ID)"
+        widget: list
+        required: false
+        field: { name: feature, label: Fitur, widget: string }
+      - name: free_vs_pro
+        label: "Perbandingan Free vs Pro (ID)"
+        widget: list
+        required: false
+        hint: 'Di kolom Free/Pro: "yes" dan "no" jadi ikon, teks lain tampil apa adanya.'
+        fields:
+          - { name: feature, label: Fitur, widget: string }
+          - { name: free, label: Free, widget: string, default: "yes" }
+          - { name: pro, label: Pro, widget: string, default: "yes" }
+      - { name: body, label: "Deskripsi panjang (ID)", widget: markdown }
+
   - name: posts
     label: Blog posts
     folder: src/content/posts
@@ -108,6 +137,7 @@ collections:
       - { name: date, label: Date, widget: datetime, format: "YYYY-MM-DD", time_format: false }
       - { name: tags, label: Tags, widget: list, required: false, field: { name: tag, label: Tag, widget: string } }
       - { name: cover, label: Cover image, widget: image, required: false }
+      - { name: lang, label: Bahasa, widget: select, options: [en, id], default: en, hint: "en tampil di /blog, id tampil di /id/blog." }
       - { name: body, label: Body, widget: markdown }
 
   - name: docs
@@ -121,6 +151,7 @@ collections:
       - { name: product, label: Product, widget: string, required: false, hint: "Nama produk persis seperti judulnya (mis. BytePopup); kosongkan untuk dokumen umum." }
       - { name: description, label: Short description, widget: string, required: false }
       - { name: order, label: Display order, widget: number, default: 99 }
+      - { name: lang, label: Bahasa, widget: select, options: [en, id], default: en, hint: "en tampil di /docs, id tampil di /id/docs." }
       - { name: body, label: Body, widget: markdown }
 
   - name: solutions
@@ -220,6 +251,12 @@ collections:
           - { name: show_testimonials, label: Show testimonials section, widget: boolean, default: false, hint: "Turn on only after replacing the sample testimonials with real ones." }
           - { name: show_featured, label: Show featured products, widget: boolean, default: true }
           - { name: show_solutions, label: Show solutions section, widget: boolean, default: true }
+      - name: home_id
+        label: "Home (Bahasa Indonesia)"
+        file: src/content/pages/home-id.json
+        fields:
+          - { name: hero_subtitle, label: "Hero subtitle (ID)", widget: text }
+          - { name: hero_cta_text, label: "Teks tombol CTA utama (ID)", widget: string, hint: "URL tombolnya mengikuti pengaturan Home versi Inggris." }
       - name: about
         label: About
         file: src/content/pages/about.json
@@ -241,6 +278,19 @@ collections:
               - { name: name, label: Name, widget: string }
               - { name: role, label: Role, widget: string }
               - { name: photo, label: Photo, widget: image, required: false }
+      - name: about_id
+        label: "About (Bahasa Indonesia)"
+        file: src/content/pages/about-id.json
+        fields:
+          - { name: intro, label: "Intro (ID)", widget: text }
+          - { name: story, label: "Story (ID)", widget: text }
+          - { name: mission, label: "Mission (ID)", widget: text }
+          - name: values
+            label: "Values (ID)"
+            widget: list
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: description, label: Description, widget: text }
       - name: contact
         label: Contact
         file: src/content/pages/contact.json
@@ -280,6 +330,7 @@ collections:
               - { name: label, label: Label, widget: string }
               - { name: url, label: URL, widget: string }
           - { name: footer_text, label: Footer text, widget: text }
+          - { name: footer_text_id, label: "Footer text (Bahasa Indonesia)", widget: text, required: false, hint: "Kosong = memakai footer text versi Inggris di halaman /id/." }
           - name: seo
             label: SEO defaults
             widget: object

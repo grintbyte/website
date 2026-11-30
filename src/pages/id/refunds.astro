@@ -1,0 +1,95 @@
+---
+import { getEntry } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+// Indonesian translation of the owner's Refund Policy draft (/refunds).
+// Owner review of this translation is pending; keep both pages in sync.
+const contact = (await getEntry("contact", "contact"))!.data;
+const email = contact.enquiry_email || contact.email;
+const updated = "9 Oktober 2026";
+---
+
+<BaseLayout
+  title="Kebijakan Refund"
+  description="Kapan dan bagaimana uang Anda kembali untuk produk GrintByte."
+  lang="id"
+>
+  <article class="mx-auto max-w-3xl px-4 py-12 sm:py-16">
+    <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Kebijakan refund</h1>
+    <p class="mt-3 text-sm text-ink-soft">Terakhir diperbarui: {updated}</p>
+
+    <div class="prose-grint mt-8 space-y-8 text-base leading-relaxed">
+      <p>
+        GrintByte ingin memastikan Anda benar-benar puas dengan produk software kami. Kami
+        bertanggung jawab atas hasil kerja kami, dan bila sebuah produk tidak berfungsi
+        sebagaimana mestinya, kami siap membantu.
+      </p>
+
+      <section>
+        <h2 class="text-xl font-bold">1. Garansi uang kembali 14 hari</h2>
+        <p class="mt-3">
+          Kami memberlakukan kebijakan refund 14 hari untuk semua pembelian awal lisensi software.
+          Bila software kami gagal berfungsi di sistem Anda sebagaimana diiklankan, atau
+          mengandung cacat kritis yang tidak dapat diselesaikan tim kami, Anda berhak atas refund
+          penuh dalam 14 hari sejak tanggal pembelian.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold">2. Syarat refund</h2>
+        <p class="mt-3">Agar memenuhi syarat refund, kami meminta Anda:</p>
+        <ol class="mt-3 list-decimal space-y-2 pl-5">
+          <li>
+            Menghubungi tim dukungan kami terlebih dahulu untuk menjelaskan kendala yang Anda
+            alami, sehingga kami berkesempatan memberikan perbaikan atau panduan konfigurasi.
+          </li>
+          <li>
+            Memberikan detail diagnostik yang diperlukan (seperti log error, versi platform, atau
+            spesifikasi lingkungan) agar kami dapat memverifikasi keterbatasan teknisnya.
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold">3. Pengecualian</h2>
+        <p class="mt-3">Refund umumnya tidak diberikan pada kondisi berikut:</p>
+        <ul class="mt-3 list-disc space-y-2 pl-5">
+          <li>Masa evaluasi 14 hari sejak tanggal pembelian sudah lewat.</li>
+          <li>
+            Anda memutuskan tidak memakai software tanpa mengalami gangguan teknis atau
+            keterbatasan fungsi apa pun.
+          </li>
+          <li>
+            Masalah berasal dari lingkungan server yang tidak didukung, modifikasi kustom yang
+            Anda lakukan pada kode kami, atau ketidakcocokan dengan ekstensi pihak ketiga yang
+            tidak terverifikasi.
+          </li>
+          <li>
+            Perpanjangan otomatis langganan yang sedang berjalan, bila tersedia, kecuali
+            dibatalkan sebelum siklus penagihan perpanjangan.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold">4. Cara mengajukan refund</h2>
+        <p class="mt-3">Karena transaksi diproses melalui Merchant of Record kami:</p>
+        <ul class="mt-3 list-disc space-y-2 pl-5">
+          <li>
+            Anda dapat mengajukan refund dengan menghubungi kami
+            di <a href={`mailto:${email}`} class="text-brand underline">{email}</a>, menyertakan
+            nomor pesanan Lemon Squeezy dan alamat email yang dipakai saat membeli.
+          </li>
+          <li>
+            Atau, Anda dapat mengelola pembelian dan menyampaikan kendala langsung melalui portal
+            kuitansi pelanggan Lemon Squeezy.
+          </li>
+        </ul>
+        <p class="mt-3">
+          Setelah disetujui, refund diproses segera dan biasanya kembali ke metode pembayaran awal
+          Anda dalam 5 sampai 10 hari kerja, tergantung bank atau penyedia pembayaran Anda.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

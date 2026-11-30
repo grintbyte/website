@@ -113,6 +113,38 @@ generate from `categories.ts`. Product URLs are nested under their category
 (`/products/<category>/<product>`, matching the breadcrumb); the old flat
 `/products/<product>` URLs render as redirect stubs to the canonical page.
 
+### Bahasa Indonesia (/id/)
+
+The site is bilingual: English at the root (the default and the `x-default`
+hreflang), Indonesian mirrored one-to-one under `/id/`. There is no automatic
+language detection or redirect; the header carries an EN/ID switcher and every
+page emits `hreflang` alternates. How it fits together:
+
+- `src/lib/i18n.ts` — `localeHref(lang, path)` builds internal links (adds the
+  `/id` prefix) and `togglePath()` finds the same page in the other language.
+  `BaseLayout` takes `lang` and an optional `altPath` (for pages whose
+  alternate is not a plain prefix toggle, e.g. a product with an Indonesian
+  permalink) and renders `<html lang>`, the hreflang links and the switcher.
+- Shared page bodies live in components (`HomePage`, `CatalogPage`,
+  `ProductsRoute`, `BlogIndexPage`, `BlogPostPage`); the files under
+  `src/pages/` and `src/pages/id/` are thin wrappers passing `lang`. Prose
+  pages (about, support, security, affiliates, privacy, terms, refunds) are
+  full Indonesian rewrites under `src/pages/id/`.
+- Product translations live in `src/content/products-id/` — one file per
+  product, SAME filename as the English file (that filename is the join key).
+  Only translated fields (`short_description`, `features`, `free_vs_pro`,
+  optional Indonesian `permalink`, body) live there; links, price, screenshots
+  and version stay in the English file. Empty fields fall back to English.
+- Category display text per language sits in `categories.ts` (`id:` block per
+  category); the `label` stays the data key everywhere.
+- Blog posts and docs are per-language via a `lang` frontmatter field
+  (`en` lists on /blog and /docs, `id` on /id/blog and /id/docs), so posts
+  have no 1:1 alternate and emit no hreflang pair.
+- CMS: "Products (Bahasa Indonesia)", "Home/About (Bahasa Indonesia)" and the
+  `lang` selects in Blog posts/Docs edit all of the above.
+- The legal pages under `/id/` are translations of the owner's locked English
+  drafts; the English pages remain the reference text.
+
 Product permalinks are editable: the **Permalink (URL slug)** field in the CMS
 (Products, frontmatter key `permalink`) overrides the markdown filename, e.g.
 for SEO/Ads keywords. When a custom permalink is set, the previous

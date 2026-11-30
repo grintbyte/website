@@ -1,9 +1,50 @@
 ---
 import { withBase } from "../lib/paths";
-import { CATEGORIES } from "../lib/categories";
+import { localeHref, type Lang } from "../lib/i18n";
+import { CATEGORIES, catText } from "../lib/categories";
 import { getEntry } from "astro:content";
 
+interface Props {
+  lang?: Lang;
+}
+const { lang = "en" } = Astro.props;
+const href = (path: string) => localeHref(lang, path);
+
+const S =
+  lang === "id"
+    ? {
+        products: "Produk",
+        company: "Perusahaan",
+        links: [
+          ["Tentang", "/about"],
+          ["Blog", "/blog"],
+          ["Dokumentasi", "/docs"],
+          ["Bantuan", "/support"],
+          ["Keamanan", "/security"],
+          ["Afiliasi", "/affiliates"],
+        ] as [string, string][],
+        privacy: "Kebijakan privasi",
+        terms: "Ketentuan layanan",
+        refunds: "Kebijakan refund",
+      }
+    : {
+        products: "Products",
+        company: "Company",
+        links: [
+          ["About", "/about"],
+          ["Blog", "/blog"],
+          ["Docs", "/docs"],
+          ["Support", "/support"],
+          ["Security", "/security"],
+          ["Affiliates", "/affiliates"],
+        ] as [string, string][],
+        privacy: "Privacy policy",
+        terms: "Terms of service",
+        refunds: "Refund policy",
+      };
+
 const settings = (await getEntry("settings", "site"))!.data;
+const footerText = (lang === "id" && settings.footer_text_id) || settings.footer_text;
 const year = new Date().getFullYear();
 
 // Standard simplified brand marks for the social circles (nominative use).
@@ -28,7 +69,7 @@ const socialGlyphs: Record<string, string> = {
         height="90"
         loading="lazy"
       />
-      <p class="mt-4 max-w-sm text-sm leading-relaxed text-ink-soft">{settings.footer_text}</p>
+      <p class="mt-4 max-w-sm text-sm leading-relaxed text-ink-soft">{footerText}</p>
       {settings.social_links.length > 0 && (
         <ul class="mt-5 flex gap-3">
           {settings.social_links.map((s) => (
@@ -51,32 +92,25 @@ const socialGlyphs: Record<string, string> = {
       )}
     </div>
 
-    <nav aria-label="Products">
-      <h2 class="text-sm font-semibold uppercase tracking-wide text-ink">Products</h2>
+    <nav aria-label={S.products}>
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-ink">{S.products}</h2>
       <ul class="mt-4 space-y-2.5">
         {CATEGORIES.map((c) => (
           <li>
-            <a href={withBase(`/products/${c.slug}`)} class="text-sm text-ink-soft hover:text-brand hover:underline">
-              {c.label}
+            <a href={href(`/products/${c.slug}`)} class="text-sm text-ink-soft hover:text-brand hover:underline">
+              {catText(c, lang).label}
             </a>
           </li>
         ))}
       </ul>
     </nav>
 
-    <nav aria-label="Company">
-      <h2 class="text-sm font-semibold uppercase tracking-wide text-ink">Company</h2>
+    <nav aria-label={S.company}>
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-ink">{S.company}</h2>
       <ul class="mt-4 space-y-2.5">
-        {[
-          ["About", "/about"],
-          ["Blog", "/blog"],
-          ["Docs", "/docs"],
-          ["Support", "/support"],
-          ["Security", "/security"],
-          ["Affiliates", "/affiliates"],
-        ].map(([label, href]) => (
+        {S.links.map(([label, path]) => (
           <li>
-            <a href={withBase(href)} class="text-sm text-ink-soft hover:text-brand hover:underline">
+            <a href={href(path)} class="text-sm text-ink-soft hover:text-brand hover:underline">
               {label}
             </a>
           </li>
@@ -87,9 +121,9 @@ const socialGlyphs: Record<string, string> = {
   <div class="border-t border-brand-wash">
     <p class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-5 text-xs text-ink-soft">
       <span>© {year} {settings.site_title}. {settings.tagline}.</span>
-      <a href={withBase("/privacy")} class="hover:text-brand hover:underline">Privacy policy</a>
-      <a href={withBase("/terms")} class="hover:text-brand hover:underline">Terms of service</a>
-      <a href={withBase("/refunds")} class="hover:text-brand hover:underline">Refund policy</a>
+      <a href={href("/privacy")} class="hover:text-brand hover:underline">{S.privacy}</a>
+      <a href={href("/terms")} class="hover:text-brand hover:underline">{S.terms}</a>
+      <a href={href("/refunds")} class="hover:text-brand hover:underline">{S.refunds}</a>
     </p>
   </div>
 </footer>
