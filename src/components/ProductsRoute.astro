@@ -31,6 +31,8 @@ const S =
         products: "Produk",
         comingSoon: "Segera hadir",
         buyPro: "Beli Pro Sekarang",
+        getOnPlay: "Unduh di Google Play",
+        askWhatsApp: "Tanya via WhatsApp",
         downloadFree: "Unduh Gratis",
         storePage: "Halaman toko",
         liveDemo: "Demo langsung",
@@ -82,6 +84,8 @@ const S =
         products: "Products",
         comingSoon: "Coming soon",
         buyPro: "Buy Now Pro",
+        getOnPlay: "Get it on Google Play",
+        askWhatsApp: "Ask on WhatsApp",
         downloadFree: "Download Free",
         storePage: "Store page",
         liveDemo: "Live demo",
@@ -154,6 +158,8 @@ const data = product
       short_description: t?.short_description || product.data.short_description,
       features: t?.features.length ? t.features : product.data.features,
       free_vs_pro: t?.free_vs_pro.length ? t.free_vs_pro : product.data.free_vs_pro,
+      price: t?.price || product.data.price,
+      compatibility: t?.compatibility || product.data.compatibility,
     }
   : null;
 const productCategory = data ? categoryByLabel(data.category) : undefined;
@@ -167,12 +173,15 @@ const Content = product ? (await render(lang === "id" && trans ? trans : product
 
 // CTA labels and glyphs per owner: crown = Pro purchase, download = free version.
 const isWpOrg = data?.links.store_url?.includes("wordpress.org") ?? false;
+// A Google Play buy link is a store download, not a Lemon Squeezy checkout.
+const isPlay = data?.links.buy_url?.includes("play.google.com") ?? false;
 const linkButtons: [string, string, string | undefined][] = data
   ? (
       [
         // Buy first: when a checkout link (e.g. Lemon Squeezy) exists it is
         // the primary action and gets the gradient button styling below.
-        [S.buyPro, data.links.buy_url, "crown"],
+        [isPlay ? S.getOnPlay : S.buyPro, data.links.buy_url, isPlay ? "download" : "crown"],
+        [S.askWhatsApp, data.links.whatsapp_url, undefined],
         // A wordpress.org listing is the free version, not a store page.
         [isWpOrg ? S.downloadFree : S.storePage, data.links.store_url, isWpOrg ? "download" : undefined],
         [S.liveDemo, data.links.demo_url, undefined],
@@ -183,17 +192,24 @@ const linkButtons: [string, string, string | undefined][] = data
 
 // Buy card copy: "$14 one-time" + "Paid" read doubled, so the card shows the
 // bare amount with "One-time payment" under it (owner-directed).
-const oneTime = data?.price?.toLowerCase().includes("one-time") ?? false;
+const oneTime = /one-time|sekali bayar/i.test(data?.price ?? "");
 const cardPrice = oneTime
-  ? data!.price!.replace(/\s*one-time\s*/i, " ").trim()
+  ? data!.price!.replace(/\s*(one-time|sekali bayar)\s*/i, " ").trim()
   : (data?.price ?? (data ? S.typeLabel[data.pricing_type] : undefined));
 const cardNote = oneTime ? S.oneTimeNote : data ? S.typeLabel[data.pricing_type] : undefined;
 
 // License line (owner-directed dual licensing model, see /terms section 3):
-// free WordPress versions are GPL, Pro is under the commercial license.
+// GPL applies to WordPress plugins only; everything else (Android apps,
+// platforms) is under the GrintByte commercial license regardless of tier.
+const isWpPlugin = data?.category === "WordPress Plugins";
 const hasFreeVersion = isWpOrg || (data?.free_vs_pro.length ?? 0) > 0;
-const licenseText =
-  data?.pricing_type === "Free" ? S.licenseFree : hasFreeVersion ? S.licenseDual : S.licenseCommercial;
+const licenseText = !isWpPlugin
+  ? S.licenseCommercial
+  : data?.pricing_type === "Free"
+    ? S.licenseFree
+    : hasFreeVersion
+      ? S.licenseDual
+      : S.licenseCommercial;
 
 // Hero visual: the first REAL screenshot in a browser frame (no fabricated
 // mockups); products without screenshots get a brand placeholder instead.
@@ -224,8 +240,10 @@ const sections: [string, string][] = data
   : [];
 
 // Price number for structured data and OG product tags ("$14 one-time" -> "14").
+// Always from the ENGLISH price: the USD currency tag must not pick up a
+// translated Rupiah display price.
 const priceNumber = data?.pricing_type === "Paid"
-  ? data.price?.match(/\d+(\.\d+)?/)?.[0]
+  ? product?.data.price?.match(/\d+(\.\d+)?/)?.[0]
   : data?.pricing_type === "Free"
     ? "0"
     : undefined;
@@ -390,7 +408,11 @@ const crumbs = breadcrumbLd(
                         {p.data.title}
                       </a>
                     </h3>
-                    <PricingBadge pricing_type={p.data.pricing_type} price={p.data.price} lang={lang} />
+                    <PricingBadge
+                      pricing_type={p.data.pricing_type}
+                      price={(lang === "id" && transMap.get(p.id)?.data.price) || p.data.price}
+                      lang={lang}
+                    />
                   </div>
                   <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-soft">
                     {(lang === "id" && transMap.get(p.id)?.data.short_description) || p.data.short_description}
@@ -444,6 +466,7 @@ const crumbs = breadcrumbLd(
     title={data.title}
     description={data.short_description}
     ogType="product"
+    ogImage={data.og_image}
     jsonLd={[productLd!, crumbs]}
     lang={lang}
     altPath={productAltPath}

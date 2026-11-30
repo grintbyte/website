@@ -52,6 +52,7 @@ collections:
           - Professional Kits
       - { name: short_description, label: Short description, widget: text }
       - { name: icon, label: Icon / thumbnail, widget: image, required: false }
+      - { name: og_image, label: "OG image (share card)", widget: image, required: false, hint: "Gambar saat halaman dibagikan ke sosmed; kosong = kartu default situs." }
       - name: screenshots
         label: Screenshots
         widget: list
@@ -88,6 +89,7 @@ collections:
           - { name: docs_url, label: Docs URL, widget: string, required: false }
           - { name: buy_url, label: Buy URL, widget: string, required: false }
           - { name: video_url, label: Video URL, widget: string, required: false, hint: "YouTube link; plays in a modal from the product hero" }
+          - { name: whatsapp_url, label: WhatsApp URL, widget: string, required: false, hint: "Link wa.me; memunculkan tombol Ask on WhatsApp (untuk aplikasi mobile)" }
       - { name: featured, label: Featured on home page, widget: boolean, default: false }
       - name: status
         label: Status
@@ -109,6 +111,8 @@ collections:
       - { name: title, label: "Title (hanya untuk tampilan di CMS)", widget: string, required: false, hint: "Samakan dengan nama produknya. Nama FILE harus sama dengan file produk versi Inggris." }
       - { name: permalink, label: "Permalink Indonesia (URL slug)", widget: string, required: false, pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "huruf kecil, angka, dan tanda hubung saja"], hint: "Slug khusus untuk halaman /id/ (keyword SEO bahasa Indonesia). Kosongkan untuk memakai slug versi Inggris." }
       - { name: short_description, label: "Deskripsi singkat (ID)", widget: text }
+      - { name: price, label: "Harga tampilan (ID)", widget: string, required: false, hint: 'mis. "Rp99.000 sekali bayar"; kosong = memakai harga versi Inggris.' }
+      - { name: compatibility, label: "Kompatibilitas (ID)", widget: string, required: false }
       - name: features
         label: "Fitur (ID)"
         widget: list

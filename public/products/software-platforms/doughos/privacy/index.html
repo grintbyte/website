@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebijakan Privasi Doughos</title>
+<meta name="description" content="Kebijakan privasi aplikasi Doughos / Doughos privacy policy.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<nav><a href="https://grintbyte.com/products/software-platforms/doughos">Doughos</a><a href="https://grintbyte.com/products/software-platforms/doughos/privacy/">Privasi</a><a href="https://grintbyte.com/products/software-platforms/doughos/terms/">Syarat</a><a href="https://grintbyte.com/products/software-platforms/doughos/delete-account/">Hapus data</a><a href="https://grintbyte.com/products/software-platforms/doughos/support/">Bantuan</a></nav>
+  <h1>Kebijakan Privasi Doughos</h1>
+  <p class="muted">Berlaku sejak 30 November 2026 · Pengembang: GrintByte · Kontak: <a href="mailto:grintbyte@gmail.com">grintbyte@gmail.com</a></p>
+  <p class="muted"><a href="#en">English version below.</a></p>
+
+  <p>Doughos adalah aplikasi kasir khusus toko roti, pastry, dan kue: bakery, cake shop, hingga dapur produksi rumahan. Aplikasi mencatat penjualan, stok, dan pembelian di
+  perangkat Anda. Doughos <strong>tidak memproses pembayaran pelanggan</strong>
+  dan <strong>tidak menyimpan dana</strong>; metode bayar (tunai, QRIS, debit,
+  transfer) hanya dicatat sebagai keterangan transaksi.</p>
+
+  <h2>1. Data yang hanya ada di perangkat Anda</h2>
+  <p>Data berikut tersimpan di penyimpanan internal perangkat dan tidak dikirim ke server kami:</p>
+  <ul>
+    <li>Transaksi, refund, sesi kasir, produk, kategori, resep/formula, bahan baku, stok, supplier, dan purchase order.</li>
+    <li>Akun pengguna aplikasi (nama, username, kata sandi dalam bentuk hash).</li>
+    <li>Pengaturan toko (nama, alamat, telepon, NPWP, logo, teks struk, printer, rekening bank, dan gambar QRIS yang Anda unggah).</li>
+    <li>Foto produk dan kategori yang Anda pilih atau ambil.</li>
+  </ul>
+  <p>File backup hanya dibuat saat Anda menekan <strong>Export Backup</strong> dan hanya dikirim ke aplikasi atau lokasi yang Anda pilih sendiri.</p>
+
+  <h2>2. Data yang dikirim ke server lisensi</h2>
+  <p>Untuk mengaktifkan dan memeriksa lisensi, aplikasi mengirim data berikut ke server lisensi GrintByte (<code>bytepos-lisence-api.grintbyte.com</code>):</p>
+  <table>
+    <tr><th>Data</th><th>Kapan</th><th>Tujuan</th></tr>
+    <tr><td>Email, nomor WhatsApp, nama toko (opsional)</td><td>Aktivasi Lisensi Free</td><td>Membuat lisensi Free 30 hari yang terikat ke nomor WhatsApp Anda; kontak untuk dukungan dan perpanjangan</td></tr>
+    <tr><td>Kode referral (opsional)</td><td>Aktivasi Lisensi Free</td><td>Memberi tambahan masa lisensi kepada teman yang mengundang Anda setelah nomor WhatsApp Anda terverifikasi</td></tr>
+    <tr><td>Kode verifikasi WhatsApp 6 digit</td><td>Saat pertama mencetak struk, atau dari menu Profil</td><td>Memastikan nomor WhatsApp aktif. Kode dikirim lewat gateway WhatsApp kami, disimpan sebagai hash, dan kedaluwarsa dalam beberapa menit</td></tr>
+    <tr><td>Kunci lisensi</td><td>Aktivasi dengan kunci</td><td>Memeriksa lisensi</td></tr>
+    <tr><td>ID perangkat acak (UUID v4, dibuat aplikasi)</td><td>Aktivasi, validasi, lepas perangkat</td><td>Membatasi jumlah perangkat per lisensi</td></tr>
+    <tr><td>Nama dan versi sistem operasi, versi aplikasi</td><td>Aktivasi, validasi</td><td>Dukungan teknis dan kompatibilitas</td></tr>
+    <tr><td>Feedback: kategori, pesan, email (opsional), versi aplikasi</td><td>Saat Anda mengirim feedback dari aplikasi</td><td>Perbaikan produk; satu kali perpanjangan Lisensi Free setelah masa berlaku habis</td></tr>
+    <tr><td>Token pembelian dan nomor pesanan Google Play</td><td>Membeli atau memulihkan Pro Lifetime</td><td>Memverifikasi pembelian ke Google Play dan mengikat paket Pro ke lisensi Anda</td></tr>
+    <tr><td>Alamat IP</td><td>Setiap permintaan (log server)</td><td>Keamanan dan pembatasan penyalahgunaan</td></tr>
+  </table>
+  <p>ID perangkat <strong>bukan</strong> Android ID, IMEI, atau ID iklan; ID ini dibuat acak oleh aplikasi dan hilang saat data aplikasi dihapus. Validasi lisensi dilakukan paling sering sekali per 24 jam saat ada internet. Aplikasi tetap bisa dipakai offline sampai 7 hari sejak validasi terakhir.</p>
+
+  <h2>3. Pembelian lewat Google Play</h2>
+  <p>Paket Pro Lifetime dibeli satu kali lewat Google Play Billing. Pembayaran diproses oleh Google sesuai <a href="https://policies.google.com/privacy">kebijakan privasi Google</a>; kami <strong>tidak menerima</strong> data kartu atau rekening Anda. Kami hanya menerima token pembelian dan nomor pesanan untuk memverifikasi pembelian.</p>
+
+  <h2>4. Iklan (hanya Lisensi Free)</h2>
+  <p>Lisensi Free sesekali menampilkan iklan banner Google AdMob di halaman Beranda. AdMob dapat memakai ID iklan perangkat dan alamat IP untuk menayangkan dan mengukur iklan sesuai kebijakan privasi Google. Paket Pro tidak menampilkan iklan. Anda bisa mengatur ulang atau menghapus ID iklan di pengaturan Android.</p>
+
+  <h2>5. Izin perangkat</h2>
+  <ul>
+    <li><strong>Perangkat di sekitar (Bluetooth):</strong> hanya untuk menyambung ke printer struk yang sudah di-pair. Tidak dipakai untuk lokasi. Opsional.</li>
+    <li><strong>Foto:</strong> dipilih lewat pemilih foto sistem; aplikasi tidak membaca galeri Anda. Kamera dibuka lewat aplikasi kamera sistem.</li>
+    <li><strong>Internet:</strong> untuk lisensi, verifikasi WhatsApp, pembelian, feedback, dan iklan Lisensi Free.</li>
+  </ul>
+
+  <h2>6. Yang tidak kami lakukan</h2>
+  <p>Tidak ada analitik atau pelacakan selain iklan Lisensi Free (bagian 4). Tidak ada laporan crash otomatis. Data tidak dijual atau dibagikan ke pihak ketiga selain pemroses yang disebut di atas: penyedia hosting server lisensi, gateway WhatsApp untuk mengirim kode verifikasi, Google Play untuk pembelian, dan Google AdMob untuk iklan. Aplikasi tidak ditujukan untuk anak-anak.</p>
+
+  <h2>7. Keamanan</h2>
+  <p>Komunikasi dengan server memakai HTTPS. Token lisensi disimpan di penyimpanan terenkripsi Android (Keystore). Kata sandi pengguna aplikasi disimpan sebagai hash bergaram. Kode verifikasi WhatsApp disimpan sebagai hash dan permintaan dibatasi untuk mencegah penyalahgunaan.</p>
+
+  <h2>8. Penyimpanan dan penghapusan data</h2>
+  <ul>
+    <li><strong>Di perangkat:</strong> buka <strong>Lainnya → Data &amp; Backup → Hapus akun &amp; semua data</strong>. Aplikasi melepas lisensi dari perangkat, lalu menghapus database, foto, ID perangkat, dan pengaturan. Menghapus aplikasi juga menghapus semua data lokal.</li>
+    <li><strong>Di server lisensi:</strong> data aktivasi perangkat (ID perangkat, versi OS/aplikasi) dihapus saat perangkat dilepas lewat menu di atas. Data pendaftaran (email, nomor WhatsApp, nama toko), feedback, dan data pembelian tersimpan bersama lisensi untuk mencegah lisensi Free berulang, dukungan, dan pemulihan pembelian Pro; dihapus paling lambat 30 hari setelah permintaan lewat <a href="https://grintbyte.com/products/software-platforms/doughos/delete-account/">halaman hapus data</a>, WhatsApp, atau email ke <a href="mailto:grintbyte@gmail.com">grintbyte@gmail.com</a>. Catatan kunci lisensi tanpa data pribadi disimpan selama lisensi berlaku. Log server berisi alamat IP disimpan paling lama 30 hari.</li>
+  </ul>
+
+  <h2>9. Perubahan kebijakan</h2>
+  <p>Perubahan diumumkan di halaman ini dengan tanggal berlaku baru.</p>
+
+  <h2>10. Kontak</h2>
+  <p>GrintByte · <a href="mailto:grintbyte@gmail.com">grintbyte@gmail.com</a> · WhatsApp <a href="https://wa.me/6285161364811">+6285161364811</a></p>
+
+  <hr id="en">
+
+  <h1>Doughos Privacy Policy</h1>
+  <p class="muted">Effective 30 November 2026 · Developer: GrintByte · Contact: <a href="mailto:grintbyte@gmail.com">grintbyte@gmail.com</a></p>
+
+  <p>Doughos is a point-of-sale app built for bakeries, pastry and cake shops, and home baking businesses. The app records sales, stock and purchasing on your device.
+  Doughos <strong>does not process customer payments</strong> and
+  <strong>does not hold funds</strong>; payment methods (cash, QRIS, debit,
+  transfer) are only recorded as a note on each sale.</p>
+
+  <h2>1. Data that stays on your device</h2>
+  <p>The following is kept in the device's internal storage and is never sent to our servers:</p>
+  <ul>
+    <li>Sales, refunds, cash register sessions, products, categories, recipes/formulas, raw materials, stock, suppliers and purchase orders.</li>
+    <li>App user accounts (name, username, hashed password).</li>
+    <li>Store settings (name, address, phone, tax ID, logo, receipt text, printer, bank account and the QRIS image you upload).</li>
+    <li>Product and category photos you choose or take.</li>
+  </ul>
+  <p>A backup file is created only when you tap <strong>Export Backup</strong>, and is sent only to the app or location you choose.</p>
+
+  <h2>2. Data sent to the license server</h2>
+  <p>To activate and check the license, the app sends the following to the GrintByte license server (<code>bytepos-lisence-api.grintbyte.com</code>):</p>
+  <table>
+    <tr><th>Data</th><th>When</th><th>Purpose</th></tr>
+    <tr><td>Email, WhatsApp number, store name (optional)</td><td>Free license activation</td><td>Create a 30-day Free license tied to your WhatsApp number; contact for support and renewal</td></tr>
+    <tr><td>Referral code (optional)</td><td>Free license activation</td><td>Credit extra license days to the friend who invited you once your WhatsApp number is verified</td></tr>
+    <tr><td>6-digit WhatsApp verification code</td><td>First receipt print, or from the Profile menu</td><td>Confirm the WhatsApp number is active. The code is sent through our WhatsApp gateway, stored as a hash, and expires within minutes</td></tr>
+    <tr><td>License key</td><td>Key activation</td><td>License check</td></tr>
+    <tr><td>Random device ID (UUID v4, generated by the app)</td><td>Activation, validation, release</td><td>Limit devices per license</td></tr>
+    <tr><td>OS name and version, app version</td><td>Activation, validation</td><td>Technical support and compatibility</td></tr>
+    <tr><td>Feedback: category, message, email (optional), app version</td><td>When you send feedback from the app</td><td>Product improvement; a one-time Free license extension after it expires</td></tr>
+    <tr><td>Google Play purchase token and order number</td><td>Buying or restoring Pro Lifetime</td><td>Verify the purchase with Google Play and tie the Pro plan to your license</td></tr>
+    <tr><td>IP address</td><td>Every request (server log)</td><td>Security and abuse prevention</td></tr>
+  </table>
+  <p>The device ID is <strong>not</strong> the Android ID, IMEI or advertising ID; the app generates it randomly and it is removed when the app data is deleted. The license is re-validated at most once every 24 hours when online. The app keeps working offline for up to 7 days after the last validation.</p>
+
+  <h2>3. Purchases through Google Play</h2>
+  <p>Pro Lifetime is a one-time purchase through Google Play Billing. Google processes the payment under <a href="https://policies.google.com/privacy">Google's privacy policy</a>; we <strong>never receive</strong> your card or bank details. We only receive the purchase token and order number to verify the purchase.</p>
+
+  <h2>4. Ads (Free license only)</h2>
+  <p>The Free license occasionally shows a Google AdMob banner on the Home screen. AdMob may use the device advertising ID and IP address to serve and measure ads under Google's privacy policy. The Pro plan shows no ads. You can reset or delete the advertising ID in Android settings.</p>
+
+  <h2>5. Device permissions</h2>
+  <ul>
+    <li><strong>Nearby devices (Bluetooth):</strong> only to connect to an already paired receipt printer. Never used for location. Optional.</li>
+    <li><strong>Photos:</strong> chosen through the system photo picker; the app does not read your gallery. The camera opens through the system camera app.</li>
+    <li><strong>Internet:</strong> for licensing, WhatsApp verification, purchases, feedback and Free-license ads.</li>
+  </ul>
+
+  <h2>6. What we don't do</h2>
+  <p>No analytics or tracking beyond Free-license ads (section 4). No automatic crash reporting. Data is not sold or shared with third parties other than the processors named above: the license server host, the WhatsApp gateway that delivers verification codes, Google Play for purchases, and Google AdMob for ads. The app is not directed at children.</p>
+
+  <h2>7. Security</h2>
+  <p>Server traffic uses HTTPS. The license token is kept in Android's encrypted storage (Keystore). App user passwords are stored as salted hashes. WhatsApp verification codes are stored as hashes and requests are rate-limited to prevent abuse.</p>
+
+  <h2>8. Retention and deletion</h2>
+  <ul>
+    <li><strong>On the device:</strong> open <strong>More → Data &amp; Backup → Delete account &amp; all data</strong>. The app releases the license from the device, then deletes the database, photos, device ID and settings. Uninstalling the app also deletes all local data.</li>
+    <li><strong>On the license server:</strong> device activation data (device ID, OS/app version) is deleted when the device is released through the menu above. Sign-up data (email, WhatsApp number, store name), feedback and purchase records are kept with the license to prevent repeated Free licenses, for support, and to restore Pro purchases; they are deleted within 30 days of a request on the <a href="https://grintbyte.com/products/software-platforms/doughos/delete-account/">data deletion page</a>, by WhatsApp, or by email to <a href="mailto:grintbyte@gmail.com">grintbyte@gmail.com</a>. The license key record without personal data is kept while the license is valid. Server logs containing IP addresses are kept for at most 30 days.</li>
+  </ul>
+
+  <h2>9. Changes</h2>
+  <p>Changes are posted on this page with a new effective date.</p>
+
+  <h2>10. Contact</h2>
+  <p>GrintByte · <a href="mailto:grintbyte@gmail.com">grintbyte@gmail.com</a> · WhatsApp <a href="https://wa.me/6285161364811">+6285161364811</a></p>
+<footer>© 2026 GrintByte · <a href="https://grintbyte.com/products/software-platforms/doughos">Doughos</a> · <a href="https://grintbyte.com">grintbyte.com</a></footer>
+</main>
+</body>
+</html>

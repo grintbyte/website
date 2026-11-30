@@ -18,6 +18,8 @@ const products = defineCollection({
     category: z.enum(CATEGORY_LABELS),
     short_description: z.string(),
     icon: z.string().optional(),
+    // Per-product Open Graph image; empty = the site-wide default card.
+    og_image: z.string().optional(),
     screenshots: z.array(z.string()).default([]),
     pricing_type: z.enum(["Free", "Freemium", "Paid"]),
     price: z.string().optional(),
@@ -41,6 +43,8 @@ const products = defineCollection({
         docs_url: z.string().optional(),
         buy_url: z.string().optional(),
         video_url: z.string().optional(),
+        // wa.me link; renders an "Ask on WhatsApp" button (mobile apps).
+        whatsapp_url: z.string().optional(),
       })
       .default({}),
     featured: z.boolean().default(false),
@@ -67,6 +71,10 @@ const productsId = defineCollection({
       .default([]),
     // Optional Indonesian SEO permalink; empty = same slug as the English page.
     permalink: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).optional(),
+    // Indonesian price/compatibility display (e.g. "Rp99.000 sekali bayar");
+    // empty = the English strings. Structured-data pricing stays English.
+    price: z.string().optional(),
+    compatibility: z.string().optional(),
   }),
 });
 

@@ -37,7 +37,7 @@ const url = withBase(productPathLang(product, lang, trans?.data.permalink));
         <Icon name={category?.icon ?? "stack"} class="h-6 w-6" />
       </span>
     )}
-    <PricingBadge pricing_type={data.pricing_type} price={data.price} lang={lang} />
+    <PricingBadge pricing_type={data.pricing_type} price={(lang === "id" && trans?.data.price) || data.price} lang={lang} />
   </div>
 
   <h3 class="mt-4 text-base font-bold">

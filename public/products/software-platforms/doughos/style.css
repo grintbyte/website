@@ -1,0 +1,163 @@
+/* Doughos app pages (privacy, terms, delete-account, support), styled to
+ * match grintbyte.com: same fonts (served from /fonts/) and the same design
+ * tokens as src/styles/global.css. The HTML files are copied verbatim from
+ * the bytepos repo; keep all look-and-feel here. */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/inter-var-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url("/fonts/plus-jakarta-sans-var-latin.woff2") format("woff2");
+}
+
+:root {
+  --brand-light: #4a56d8;
+  --brand: #2e39b1;
+  --brand-deep: #1d2688;
+  --brand-wash: #eef0fb;
+  --ink: #2d2d2d;
+  --ink-soft: #52525b;
+  --paper: #ffffff;
+  --paper-dim: #f7f8fc;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.75 "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding-bottom: 16px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--brand-wash);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+nav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+nav a:hover { color: var(--brand); text-decoration: underline; }
+nav a:first-child {
+  color: var(--brand);
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-weight: 800;
+}
+
+h1 {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-size: 1.875rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: var(--ink);
+  margin: 0 0 8px;
+}
+h2 {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 40px 0 8px;
+}
+h3 {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 28px 0 4px;
+}
+
+p, li { color: var(--ink-soft); }
+strong { color: var(--ink); }
+.muted { color: var(--ink-soft); font-size: 0.9rem; }
+
+ol, ul { padding-left: 1.4rem; }
+li { margin: 6px 0; }
+
+a { color: var(--brand); }
+
+.card {
+  background: var(--paper-dim);
+  border: 1px solid var(--brand-wash);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin: 20px 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  background-image: linear-gradient(120deg, var(--brand-light), var(--brand) 55%, var(--brand-deep));
+  color: #fff;
+  padding: 10px 24px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.btn:hover { opacity: 0.9; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--brand-wash);
+  margin: 56px 0;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9rem;
+  border: 1px solid var(--brand-wash);
+  border-radius: 12px;
+  overflow: hidden;
+}
+th {
+  color: var(--ink);
+  background: var(--paper-dim);
+}
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--brand-wash);
+}
+tr:last-child td { border-bottom: 0; }
+
+code {
+  background: var(--brand-wash);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--brand-wash);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
