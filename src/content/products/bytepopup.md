@@ -5,7 +5,7 @@ short_description: "Turn every visit into an opportunity. Create, manage and reu
 icon: "/images/products/bytepopup.png"
 pricing_type: "Paid"
 price: "$14 one-time"
-version: "1.0.0"
+version: "2.0.0"
 compatibility: "WordPress 5.8+, PHP 7.4+"
 features:
   - "Create, edit and delete popups from one admin list"
@@ -29,9 +29,10 @@ free_vs_pro:
 screenshots:
   - "/images/products/bytepopup/01-popup-live.webp"
   - "/images/products/bytepopup/02-analytics.webp"
-  - "/images/products/bytepopup/03-popup-list.webp"
-  - "/images/products/bytepopup/04-templates.webp"
-  - "/images/products/bytepopup/05-popup-editor.webp"
+  - "/images/products/bytepopup/03-performance.webp"
+  - "/images/products/bytepopup/04-popup-editor.webp"
+  - "/images/products/bytepopup/05-templates.webp"
+  - "/images/products/bytepopup/06-popup-list.webp"
 links:
   video_url: "https://youtu.be/ZWUbvl0mV6M"
   store_url: "https://wordpress.org/plugins/bytepopup/"
