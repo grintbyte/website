@@ -3,6 +3,7 @@ title: "Doughos"
 short_description: "Aplikasi kasir toko roti dan kue yang menghitung HPP per resep, memotong stok bahan otomatis, dan jalan offline. Basic gratis selamanya, Pro Rp99.000 sekali bayar."
 price: "Rp99.000 sekali bayar"
 compatibility: "Android 7.0+, bekerja offline"
+og_image: "/images/products/doughos/og-id.jpg"
 features:
   - "Kasir cepat: cari produk, ketuk, bayar, struk keluar"
   - "Resep dan HPP per produk, stok bahan berkurang otomatis saat terjual"

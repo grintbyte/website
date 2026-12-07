@@ -163,6 +163,7 @@ const data = product
       free_vs_pro: t?.free_vs_pro.length ? t.free_vs_pro : product.data.free_vs_pro,
       price: t?.price || product.data.price,
       compatibility: t?.compatibility || product.data.compatibility,
+      og_image: t?.og_image || product.data.og_image,
     }
   : null;
 const productCategory = data ? categoryByLabel(data.category) : undefined;
@@ -506,7 +507,11 @@ const crumbs = breadcrumbLd(
     altPath={productAltPath}
   >
     <Fragment slot="head">
-      {data.icon && <meta property="og:image:alt" content={`${data.title} logo`} />}
+      {data.og_image ? (
+        <meta property="og:image:alt" content={`${data.title}: ${landing?.headline ?? data.short_description}`} />
+      ) : (
+        data.icon && <meta property="og:image:alt" content={`${data.title} logo`} />
+      )}
       {priceNumber && (
         <>
           <meta property="product:price:amount" content={priceNumber} />

@@ -204,6 +204,7 @@ collections:
       - { name: short_description, label: "Deskripsi singkat (ID)", widget: text }
       - { name: price, label: "Harga tampilan (ID)", widget: string, required: false, hint: 'mis. "Rp99.000 sekali bayar"; kosong = memakai harga versi Inggris.' }
       - { name: compatibility, label: "Kompatibilitas (ID)", widget: string, required: false }
+      - { name: og_image, label: "Gambar share (ID, 1200x630)", widget: image, required: false, hint: "Gambar yang muncul saat link halaman /id/ dibagikan (WhatsApp, Facebook, dll). Kosong = gambar versi Inggris." }
       - name: features
         label: "Fitur (ID)"
         widget: list

@@ -128,6 +128,9 @@ const productsId = defineCollection({
     // empty = the English strings. Structured-data pricing stays English.
     price: z.string().optional(),
     compatibility: z.string().optional(),
+    // Indonesian share image (e.g. a capture of the Indonesian hero);
+    // empty = the English og_image.
+    og_image: z.string().optional(),
     // Indonesian landing page; replaces the English one as a whole (the card
     // figures are in Rupiah, so nothing is merged per field).
     landing: landingSchema.optional(),
