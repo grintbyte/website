@@ -137,6 +137,4 @@ landing:
         - { text: "Tanya lewat WhatsApp", url: "https://wa.me/6285161364811?text=NeedSupport:Doughos" }
 ---
 
-[Kebijakan privasi](/products/software-platforms/doughos/privacy/) · [Ketentuan](/products/software-platforms/doughos/terms/) · [Dukungan](/products/software-platforms/doughos/support/) · [Hapus data](/products/software-platforms/doughos/delete-account/) · [Kebijakan refund](/id/refunds/)
-
-Punya bisnis reseller atau agensi dan ingin POS dengan brandmu sendiri? [Tanya paket Whitelabel](https://wa.me/6285161364811?text=Whitelabel:Doughos).
+**Whitelabel.** Ingin menjalankan aplikasi kasir kami dengan merek kamu sendiri? Paket Whitelabel dibeli sekali seharga Rp18.000.000 dan mencakup semua modul kasir kami versi Pro, di-rebrand untuk bisnismu. Modul kustom tidak termasuk. [Hubungi kami lewat WhatsApp](https://wa.me/6285161364811?text=Whitelabel:Doughos) untuk mengaturnya.

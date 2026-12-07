@@ -156,6 +156,4 @@ landing:
         - { text: "Ask on WhatsApp", url: "https://wa.me/6285161364811?text=NeedSupport:Doughos" }
 ---
 
-[Privacy policy](/products/software-platforms/doughos/privacy/) · [Terms](/products/software-platforms/doughos/terms/) · [Support](/products/software-platforms/doughos/support/) · [Delete data](/products/software-platforms/doughos/delete-account/) · [Refund policy](/refunds/)
-
-Run a reseller or agency business and want a POS under your own brand? [Ask about Whitelabel](https://wa.me/6285161364811?text=Whitelabel:Doughos).
+**Whitelabel.** Want to run our POS apps under your own brand? The Whitelabel tier is a one-time $999 purchase covering all of our POS modules in their Pro version, rebranded for your business. Custom modules are not included. [Ask us on WhatsApp](https://wa.me/6285161364811?text=Whitelabel:Doughos) to set it up.
