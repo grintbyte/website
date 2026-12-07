@@ -96,39 +96,98 @@ collections:
         widget: select
         options: [Available, "Coming Soon"]
         default: Available
-      - name: hero
-        label: "Landing hero (opsional, untuk aplikasi)"
+      - name: landing
+        label: "Landing page (opsional, untuk aplikasi)"
         widget: object
         required: false
         collapsed: true
-        hint: "Kalau diisi, hero default produk diganti headline SEO + mockup HP (pertama dipakai Doughos). Teks Indonesianya diisi di Products (Bahasa Indonesia)."
-        fields:
-          - { name: eyebrow, label: Badge / eyebrow, widget: string, required: false }
-          - { name: headline, label: "Headline (H1, untuk SEO)", widget: string, required: false }
-          - { name: subheadline, label: Subheadline, widget: text, required: false }
-          - name: cta_primary
-            label: CTA utama
-            widget: object
-            required: false
-            fields:
-              - { name: text, label: Teks, widget: string }
-              - { name: url, label: URL, widget: string }
-          - name: cta_secondary
-            label: CTA kedua
-            widget: object
-            required: false
-            fields:
-              - { name: text, label: Teks, widget: string }
-              - { name: url, label: "URL (boleh anchor, mis. #compare)", widget: string }
-          - { name: note, label: "Catatan kecil di bawah CTA", widget: string, required: false }
-          - { name: image, label: "Foto/ilustrasi latar (HD)", widget: image, required: false, hint: "Kosong = gradien placeholder. Upload foto bakery HD di sini." }
-          - name: screens
-            label: "Screen aplikasi (maks. 3; pertama tampil dalam frame HP)"
+        hint: "Kalau diisi, layout produk default diganti landing page panjang (pertama dipakai Doughos). Teks di field mana pun boleh pakai **tebal** dan [teks link](url). Versi Indonesia diisi utuh di Products (Bahasa Indonesia)."
+        fields: &landing_fields
+          - { name: seo_title, label: "Judul SEO (tab browser / Google)", widget: string, required: false }
+          - { name: headline, label: "Headline (H1, untuk SEO)", widget: string }
+          - { name: lead, label: "Paragraf pembuka", widget: text }
+          - name: ctas
+            label: "Tombol hero (maks. 2; pertama = tombol utama)"
             widget: list
             required: false
-            max: 3
-            field: { name: image, label: Screen, widget: image }
-      - { name: body, label: Description, widget: markdown }
+            max: 2
+            fields:
+              - { name: text, label: Teks, widget: string }
+              - { name: url, label: "URL (boleh anchor, mis. #pricing)", widget: string }
+          - { name: note, label: "Catatan kecil di bawah tombol", widget: string, required: false }
+          - name: card
+            label: "Kartu contoh HPP (visual hero)"
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - { name: title, label: Judul, widget: string }
+              - { name: note, label: Catatan, widget: string, required: false }
+              - name: rows
+                label: Baris bahan
+                widget: list
+                fields:
+                  - { name: label, label: Bahan, widget: string }
+                  - { name: value, label: Nilai, widget: string }
+              - { name: total_label, label: "Label total (mis. HPP per potong)", widget: string }
+              - { name: total_value, label: "Nilai total", widget: string }
+              - { name: price, label: "Harga jual", widget: string, required: false }
+              - { name: margin, label: "Margin", widget: string, required: false }
+              - { name: warning, label: "Kotak peringatan", widget: text, required: false }
+              - { name: alt, label: "Ringkasan kartu untuk pembaca layar", widget: text }
+          - name: sections
+            label: "Section (urut dari atas)"
+            widget: list
+            required: false
+            summary: "{{fields.title}}"
+            fields:
+              - { name: anchor, label: "Anchor (id section, mis. pricing)", widget: string, required: false }
+              - { name: nav, label: "Label di menu section (kosong = tidak tampil di menu)", widget: string, required: false }
+              - { name: style, label: Latar, widget: select, options: [plain, alt, dark], default: plain, hint: "plain = putih, alt = abu muda, dark = biru gelap (untuk CTA penutup)" }
+              - { name: title, label: Judul, widget: string }
+              - { name: intro, label: Intro, widget: text, required: false }
+              - name: cols
+                label: Kolom
+                widget: list
+                required: false
+                fields:
+                  - { name: title, label: Judul, widget: string }
+                  - { name: text, label: Teks, widget: text, required: false }
+                  - { name: items, label: "Poin centang", widget: list, required: false, field: { name: item, label: Poin, widget: string } }
+              - name: shots
+                label: Screenshot
+                widget: list
+                required: false
+                fields:
+                  - { name: image, label: Gambar, widget: image }
+                  - { name: alt, label: "Alt text (SEO)", widget: string }
+              - name: compare
+                label: "Tabel Free vs Pro (isi judul kolom untuk menampilkan)"
+                widget: object
+                required: false
+                collapsed: true
+                fields:
+                  - { name: free_label, label: "Judul kolom gratis", widget: string }
+                  - { name: pro_label, label: "Judul kolom Pro", widget: string }
+              - { name: price, label: "Harga besar (mis. $14)", widget: string, required: false }
+              - { name: price_text, label: "Teks setelah harga", widget: string, required: false }
+              - name: faq
+                label: FAQ
+                widget: list
+                required: false
+                fields:
+                  - { name: q, label: Pertanyaan, widget: string }
+                  - { name: a, label: Jawaban, widget: text }
+              - { name: note, label: Catatan, widget: text, required: false }
+              - name: ctas
+                label: "Tombol (maks. 2)"
+                widget: list
+                required: false
+                max: 2
+                fields:
+                  - { name: text, label: Teks, widget: string }
+                  - { name: url, label: URL, widget: string }
+      - { name: body, label: "Description (di landing page: teks kecil paling bawah, mis. link legal)", widget: markdown }
 
   # Terjemahan produk ke bahasa Indonesia. Nama file HARUS sama persis dengan
   # file produk versi Inggris (mis. bytepopup.md); file itulah kuncinya.
@@ -159,19 +218,13 @@ collections:
           - { name: feature, label: Fitur, widget: string }
           - { name: free, label: Free, widget: string, default: "yes" }
           - { name: pro, label: Pro, widget: string, default: "yes" }
-      - name: hero
-        label: "Landing hero (ID)"
+      - name: landing
+        label: "Landing page (ID)"
         widget: object
         required: false
         collapsed: true
-        hint: "Teks Indonesia untuk landing hero; gambar dan URL CTA ikut versi Inggris."
-        fields:
-          - { name: eyebrow, label: Badge / eyebrow, widget: string, required: false }
-          - { name: headline, label: "Headline (H1)", widget: string, required: false }
-          - { name: subheadline, label: Subheadline, widget: text, required: false }
-          - { name: cta_primary_text, label: "Teks CTA utama", widget: string, required: false }
-          - { name: cta_secondary_text, label: "Teks CTA kedua", widget: string, required: false }
-          - { name: note, label: "Catatan kecil di bawah CTA", widget: string, required: false }
+        hint: "Landing page versi Indonesia, diisi utuh (tidak digabung per field dengan versi Inggris). Kosong = memakai landing versi Inggris."
+        fields: *landing_fields
       - { name: body, label: "Deskripsi panjang (ID)", widget: markdown }
 
   - name: posts

@@ -11,6 +11,58 @@ import { CATEGORY_LABELS } from "./lib/categories";
  */
 const singleton = (id: string) => (text: string) => [{ id, ...JSON.parse(text) }];
 
+/**
+ * Optional long-form landing page for a product (owner-directed, first used
+ * on Doughos): an SEO hero with an example costing card, then a list of
+ * generic sections. When set, it replaces the default product layout. Inline
+ * text fields accept **bold** and [link](url).
+ */
+const cta = z.object({ text: z.string(), url: z.string() });
+const landingSchema = z.object({
+  seo_title: z.string().optional(),
+  headline: z.string(),
+  lead: z.string(),
+  ctas: z.array(cta).max(2).default([]),
+  note: z.string().optional(),
+  card: z
+    .object({
+      title: z.string(),
+      note: z.string().optional(),
+      rows: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+      total_label: z.string(),
+      total_value: z.string(),
+      price: z.string().optional(),
+      margin: z.string().optional(),
+      warning: z.string().optional(),
+      // Screen-reader summary of the whole card.
+      alt: z.string(),
+    })
+    .optional(),
+  sections: z
+    .array(
+      z.object({
+        anchor: z.string().optional(),
+        // Label in the sticky section nav; empty = not listed there.
+        nav: z.string().optional(),
+        style: z.enum(["plain", "alt", "dark"]).default("plain"),
+        title: z.string(),
+        intro: z.string().optional(),
+        cols: z
+          .array(z.object({ title: z.string(), text: z.string().optional(), items: z.array(z.string()).default([]) }))
+          .default([]),
+        note: z.string().optional(),
+        shots: z.array(z.object({ image: z.string(), alt: z.string() })).default([]),
+        // Renders the product's free_vs_pro table with these column labels.
+        compare: z.object({ free_label: z.string(), pro_label: z.string() }).optional(),
+        price: z.string().optional(),
+        price_text: z.string().optional(),
+        faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+        ctas: z.array(cta).max(2).default([]),
+      }),
+    )
+    .default([]),
+});
+
 const products = defineCollection({
   loader: glob({ base: "./src/content/products", pattern: "**/*.md" }),
   schema: z.object({
@@ -49,23 +101,7 @@ const products = defineCollection({
       .default({}),
     featured: z.boolean().default(false),
     status: z.enum(["Available", "Coming Soon"]).default("Available"),
-    // Optional landing-style hero (owner-directed, first used on Doughos):
-    // replaces the default product hero with an SEO headline, its own CTAs
-    // and a phone-mockup visual. The Indonesian text lives in products-id.
-    hero: z
-      .object({
-        eyebrow: z.string(),
-        headline: z.string(),
-        subheadline: z.string(),
-        cta_primary: z.object({ text: z.string(), url: z.string() }),
-        cta_secondary: z.object({ text: z.string(), url: z.string() }).optional(),
-        note: z.string().optional(),
-        // Background photo/illustration; empty = a placeholder gradient.
-        image: z.string().optional(),
-        // Up to 3 app screens; the first renders inside the phone frame.
-        screens: z.array(z.string()).max(3).default([]),
-      })
-      .optional(),
+    landing: landingSchema.optional(),
   }),
 });
 
@@ -92,18 +128,9 @@ const productsId = defineCollection({
     // empty = the English strings. Structured-data pricing stays English.
     price: z.string().optional(),
     compatibility: z.string().optional(),
-    // Indonesian text for the landing-style hero; visuals and CTA URLs come
-    // from the English product file.
-    hero: z
-      .object({
-        eyebrow: z.string().optional(),
-        headline: z.string().optional(),
-        subheadline: z.string().optional(),
-        cta_primary_text: z.string().optional(),
-        cta_secondary_text: z.string().optional(),
-        note: z.string().optional(),
-      })
-      .optional(),
+    // Indonesian landing page; replaces the English one as a whole (the card
+    // figures are in Rupiah, so nothing is merged per field).
+    landing: landingSchema.optional(),
   }),
 });
 

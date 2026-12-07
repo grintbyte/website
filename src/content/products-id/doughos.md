@@ -1,6 +1,6 @@
 ---
 title: "Doughos"
-short_description: "Kasir yang paham adonan. Catat penjualan, resep, HPP, dan stok bahan toko roti, pastry, dan kue dari satu HP, tanpa internet. Gratis 30 hari, Pro Lifetime sekali bayar."
+short_description: "Aplikasi kasir toko roti dan kue yang menghitung HPP per resep, memotong stok bahan otomatis, dan jalan offline. Basic gratis selamanya, Pro Rp99.000 sekali bayar."
 price: "Rp99.000 sekali bayar"
 compatibility: "Android 7.0+, bekerja offline"
 features:
@@ -21,46 +21,122 @@ features:
   - "Backup dan restore ke file"
 free_vs_pro:
   - { feature: "Kasir, struk, sesi kasir, laporan", free: "yes", pro: "yes" }
-  - { feature: "Masa aktif", free: "30 hari, bisa diperpanjang via referral dan feedback", pro: "Selamanya" }
   - { feature: "Produk", free: "Maks. 20", pro: "Tanpa batas" }
   - { feature: "Resep", free: "Maks. 20", pro: "Tanpa batas" }
   - { feature: "Akun", free: "1 pemilik + 1 kasir", pro: "Tanpa batas" }
   - { feature: "Printer thermal", free: "58 mm", pro: "58 dan 80 mm" }
-  - { feature: "Watermark grintbyte.com/doughos di struk", free: "Ada", pro: "Tidak ada" }
-  - { feature: "Iklan banner di Beranda", free: "Sesekali", pro: "Tidak ada" }
-  - { feature: "Backup dan restore", free: "yes", pro: "yes" }
+  - { feature: "Watermark di struk", free: "Ada", pro: "Tidak ada" }
+  - { feature: "Iklan banner", free: "Sesekali", pro: "Tidak ada" }
+  - { feature: "Cadangkan dan pulihkan", free: "yes", pro: "yes" }
   - { feature: "Dukungan WhatsApp", free: "yes", pro: "yes" }
-hero:
-  eyebrow: "Aplikasi Kasir & HPP Toko Roti Offline"
-  headline: "Hitung HPP, Resep & Kasir Toko Roti — Jalan Tanpa Internet."
-  subheadline: "POS offline-first untuk bakery dan pastry. Catat penjualan, resep, dan stok bahan dari HP. Gratis selamanya, tersedia Pro Lifetime & Whitelabel."
-  cta_primary_text: "Mulai Gratis Selamanya"
-  cta_secondary_text: "Lihat Harga"
-  note: "Android · Offline-first · Tanpa langganan bulanan di Pro"
+landing:
+  seo_title: "Aplikasi Kasir Toko Roti & Kue dengan HPP Otomatis | Doughos"
+  headline: "Tahu persis untung tiap roti yang kamu jual."
+  lead: "Doughos adalah aplikasi kasir toko roti dan kue yang menghitung HPP per resep, memotong stok bahan di setiap transaksi, dan tetap jalan tanpa sinyal."
+  ctas:
+    - { text: "Unduh versi basic gratis", url: "https://play.google.com/store/apps/details?id=com.grintbyte.doughos" }
+    - { text: "Lihat harga", url: "#harga" }
+  note: "Versi basic gratis selamanya. Android 7.0+. Tanpa kartu kredit."
+  card:
+    title: "Roti sobek, 1 adonan = 12 potong"
+    note: "Contoh ilustrasi. Angka diisi dari resep dan harga belanjamu."
+    rows:
+      - { label: "Tepung 1 kg", value: "Rp14.000" }
+      - { label: "Mentega 200 g", value: "Rp18.000" }
+      - { label: "Telur 4 butir", value: "Rp10.000" }
+      - { label: "Gula, ragi, susu", value: "Rp12.000" }
+    total_label: "HPP per potong"
+    total_value: "Rp4.500"
+    price: "Harga jual Rp8.000"
+    margin: "Margin 44%"
+    warning: "Tepung naik 20%: HPP jadi Rp4.733, margin turun ke 41%. Kamu langsung tahu, sebelum uang bulanan menipis."
+    alt: "Contoh perhitungan HPP roti sobek: HPP Rp4.500 per potong, margin 44 persen. Setelah tepung naik 20 persen, HPP Rp4.733 dan margin 41 persen."
+  sections:
+    - anchor: "hpp"
+      nav: "HPP otomatis"
+      style: "alt"
+      title: "Hitung HPP roti dan kue per resep, bukan perkiraan."
+      intro: "Omzet naik belum tentu untung naik. Kebanyakan aplikasi kasir hanya mencatat berapa yang masuk. Padahal harga tepung, mentega, dan telur bergerak terus, dan margin tiap produk ikut bergeser tanpa terlihat. Doughos menjaga angka itu tetap benar."
+      cols:
+        - { title: "Resep menghitung biayanya sendiri", text: "Isi bahan, takaran, dan hasil per adonan. Doughos menghitung biaya per potong dari harga rata-rata bahan." }
+        - { title: "Stok bahan berkurang otomatis", text: "Tiap produk terjual memotong bahan sesuai resep. Kamu tahu bahan mana yang menipis sebelum habis di tengah produksi." }
+        - { title: "Harga bahan ikut diperbarui", text: "Catat pembelian lewat PO supplier. Harga rata-rata bahan berubah, dan HPP semua resep ikut menyesuaikan." }
+    - anchor: "fitur"
+      nav: "Fitur"
+      title: "Kasir offline yang cepat, tetap jalan tanpa internet."
+      intro: "Data tersimpan di HP atau tablet, bukan di server. Toko tetap bisa jualan saat sinyal hilang."
+      cols:
+        - title: "Kasir"
+          items:
+            - "Cari, ketuk, bayar, cetak"
+            - "Diskon per pesanan dan pajak otomatis"
+            - "Tunai (dengan kembalian), QRIS, debit, transfer"
+            - "Struk ke WhatsApp atau printer thermal Bluetooth 58/80 mm"
+            - "Refund dengan alasan, stok kembali otomatis"
+            - "Buka dan tutup kasir dengan hitung kas dan selisih"
+        - title: "Produk dan bahan"
+          items:
+            - "Produk dengan foto, kategori, harga, dan HPP"
+            - "Resep: bahan, takaran, hasil per adonan"
+            - "Supplier, PO, dan penerimaan barang"
+            - "Harga rata-rata bahan diperbarui otomatis"
+        - title: "Laporan dan kontrol"
+          items:
+            - "Dashboard hari ini, grafik 7 hari, produk terlaris"
+            - "Riwayat transaksi per tanggal dan metode bayar"
+            - "Akun pemilik dan kasir dengan izin berbeda"
+            - "Cadangkan dan pulihkan ke file"
+      shots:
+        - { image: "/images/products/doughos/06-dashboard.webp", alt: "Dashboard penjualan harian aplikasi kasir toko roti Doughos" }
+        - { image: "/images/products/doughos/03-checkout.webp", alt: "Layar checkout Doughos" }
+        - { image: "/images/products/doughos/05-products.webp", alt: "Daftar produk dan HPP di Doughos" }
+        - { image: "/images/products/doughos/04-receipt.webp", alt: "Struk Doughos untuk WhatsApp atau printer" }
+    - style: "alt"
+      title: "Cocok untuk toko roti, toko kue, dan home baker."
+      cols:
+        - { title: "Toko roti dan kue", text: "Dengan 1 sampai 2 kasir, yang ingin tahu produk mana yang benar-benar menghasilkan, bukan hanya yang paling laku." }
+        - { title: "Home baker", text: "Yang mulai menjual lewat reseller dan perlu dasar harga jual yang masuk akal." }
+        - { title: "Yang bosan langganan bulanan", text: "Pro dan addon dibayar sekali. Satu-satunya yang berlangganan hanya Realtime Data Sync, dan itu opsional." }
+      note: "**Juga cocok untuk usaha makanan lain yang pakai resep.** Kue basah, martabak, dimsum, frozen food, dan catering rumahan: selama kamu membuat produk dari bahan baku dan ingin tahu HPP per porsi, Doughos bisa dipakai. Untuk kafe, resto dine-in, atau usaha dengan beberapa cabang, tersedia addon di bawah."
+    - anchor: "harga"
+      nav: "Harga"
+      title: "Harga aplikasi kasir Doughos: basic gratis selamanya, Pro sekali bayar."
+      intro: "Versi basic gratis selamanya. Aktifkan dengan email dan nomor WhatsApp, tanpa kartu kredit."
+      compare: { free_label: "Basic (gratis)", pro_label: "Pro Lifetime" }
+      price: "Rp99.000"
+      price_text: "sekali bayar untuk Pro Lifetime via Google Play."
+      ctas:
+        - { text: "Unduh di Google Play", url: "https://play.google.com/store/apps/details?id=com.grintbyte.doughos" }
+        - { text: "Tanya lewat WhatsApp", url: "https://wa.me/6285161364811?text=NeedSupport:Doughos" }
+    - anchor: "addon"
+      style: "alt"
+      title: "Usaha berkembang? Tambah yang kamu butuhkan."
+      intro: "Versi basic dan Pro fokus pada kasir, resep, HPP, dan stok. Fitur untuk usaha yang lebih besar tersedia sebagai addon, dibayar sekali."
+      cols:
+        - { title: "Multi cabang", text: "Sinkronkan data antar cabang lewat Google Drive. Dibayar sekali." }
+        - { title: "Manajemen meja dine-in", text: "Untuk kafe dan resto yang melayani makan di tempat. Dibayar sekali." }
+        - { title: "Realtime Data Sync", text: "Data berubah langsung di semua perangkat. Satu-satunya addon berlangganan, dan opsional." }
+      note: "Butuh info harga addon? [Tanya lewat WhatsApp](https://wa.me/6285161364811?text=NeedSupport:Doughos)."
+    - anchor: "faq"
+      nav: "FAQ"
+      title: "Pertanyaan yang sering muncul"
+      faq:
+        - { q: "Apakah benar-benar jalan tanpa internet?", a: "Ya. Data bisnis tersimpan di perangkatmu, jadi kasir, resep, dan stok tetap bekerja tanpa sinyal." }
+        - { q: "Bagaimana kalau HP rusak atau hilang?", a: "Gunakan cadangkan dan pulihkan ke file. Simpan cadangan secara berkala di tempat lain agar data aman." }
+        - { q: "Bisa untuk iPhone?", a: "Belum. Doughos berjalan di HP dan tablet Android 7.0 ke atas. Versi iOS belum tersedia." }
+        - { q: "Printer apa yang didukung?", a: "Printer thermal Bluetooth ESC/POS ukuran 58 mm dan 80 mm. Ukuran 80 mm khusus Pro. Struk juga bisa dikirim lewat WhatsApp." }
+        - { q: "Apakah versi basic benar-benar gratis selamanya?", a: "Ya. Versi basic bisa dipakai tanpa batas waktu, dengan batas 20 produk, 20 resep, 1 pemilik + 1 kasir, serta watermark di struk dan iklan banner sesekali. Upgrade ke Pro kalau butuh lebih." }
+        - { q: "Apakah ada biaya langganan?", a: "Tidak untuk Pro dan addon, semuanya dibayar sekali. Satu-satunya yang berlangganan adalah addon Realtime Data Sync, dan itu opsional." }
+        - { q: "Bisa untuk restoran dine-in atau multi cabang?", a: "Bisa, lewat Pro ditambah addon. Versi dasar belum mendukung manajemen meja dan multi cabang. Addon multi cabang menyinkronkan data lewat Google Drive. Kalau butuh data yang langsung berubah di semua perangkat, tambahkan Realtime Data Sync." }
+        - { q: "Datanya aman?", a: "Data bisnismu tetap di perangkat. Detailnya ada di [kebijakan privasi Doughos](/products/software-platforms/doughos/privacy/)." }
+    - style: "dark"
+      title: "Mulai hitung HPP resep pertamamu hari ini."
+      intro: "Masukkan satu resep, lihat margin sebenarnya, lalu putuskan apakah harga jualmu sudah tepat."
+      ctas:
+        - { text: "Unduh versi basic gratis", url: "https://play.google.com/store/apps/details?id=com.grintbyte.doughos" }
+        - { text: "Tanya lewat WhatsApp", url: "https://wa.me/6285161364811?text=NeedSupport:Doughos" }
 ---
 
-Doughos adalah aplikasi kasir khusus toko roti, pastry, dan kue: bakery, cake shop, hingga dapur produksi rumahan. Satu aplikasi untuk mencatat penjualan, mengelola produk dan kategori, menyimpan resep beserta harga pokoknya, dan memantau stok bahan baku. Data tersimpan di HP atau tablet Anda, bukan di server, jadi kasir tetap bisa dipakai di lokasi tanpa sinyal.
+[Kebijakan privasi](/products/software-platforms/doughos/privacy/) · [Ketentuan](/products/software-platforms/doughos/terms/) · [Dukungan](/products/software-platforms/doughos/support/) · [Hapus data](/products/software-platforms/doughos/delete-account/) · [Kebijakan refund](/id/refunds/)
 
-## Apa yang dilakukannya
-
-Layar kasir menampilkan produk per kategori dengan pencarian. Diskon per transaksi dan PPN dihitung otomatis. Metode bayar tunai (dengan kembalian), QRIS, debit, dan transfer tercatat sebagai keterangan. Struk bisa dibagikan ke WhatsApp atau dicetak ke printer thermal Bluetooth. Sesi kasir dibuka dengan modal awal dan ditutup dengan hitung uang fisik, lengkap dengan selisih kas.
-
-## Resep yang menghitung HPP sendiri
-
-Setiap produk bisa punya resep: daftar bahan, takaran, dan hasil per batch. Doughos menghitung harga pokok per pcs dari harga rata-rata bahan, lalu mengurangi stok bahan setiap kali produk terjual. Terima barang dari supplier lewat purchase order dan harga rata-rata bahan ikut diperbarui.
-
-## Untuk siapa
-
-Pemilik bakery dan cake shop yang ingin tahu untung per produk, bukan hanya omzet. Dapur rumahan yang mulai punya reseller. Toko roti dengan satu atau dua kasir yang butuh aplikasi ringan, tanpa langganan bulanan, dan tanpa harus online.
-
-## Free dan Pro
-
-Lisensi Free aktif 30 hari cukup dengan email dan nomor WhatsApp, tanpa kartu. Perpanjang gratis lewat kode referral atau feedback. Pro Lifetime dibeli sekali di Google Play (Rp99.000, harga normal Rp499.000) dan membuka semua batas: produk dan resep tanpa batas, kertas 80 mm, kasir tanpa batas, tanpa iklan, tanpa watermark di struk. Rincian pembagiannya ada pada tabel perbandingan di bawah.
-
-## Whitelabel
-
-Ingin menjalankan aplikasi kasir kami dengan merek Anda sendiri? Paket Whitelabel dibeli sekali seharga Rp18.000.000 dan mencakup semua modul kasir kami versi Pro, di-rebrand untuk bisnis Anda. Modul kustom tidak termasuk. [Hubungi kami lewat WhatsApp](https://wa.me/6285161364811?text=NeedSupport:Doughos) untuk mengaturnya.
-
-## Privasi, data, dan bantuan
-
-Doughos berjalan di HP dan tablet Android 7.0+ (iOS belum tersedia) dan mencetak ke printer thermal Bluetooth ESC/POS 58 mm dan 80 mm. Data usaha Anda tersimpan di perangkat; rinciannya ada di [kebijakan privasi](/products/software-platforms/doughos/privacy/). Selebihnya ada di [syarat & ketentuan](/products/software-platforms/doughos/terms/), [halaman hapus data](/products/software-platforms/doughos/delete-account/), dan [halaman bantuan](/products/software-platforms/doughos/support/) milik aplikasi. Hubungi kami di [grintbyte@gmail.com](mailto:grintbyte@gmail.com) atau [WhatsApp +62 851-6136-4811](https://wa.me/6285161364811?text=NeedSupport:Doughos).
+Punya bisnis reseller atau agensi dan ingin POS dengan brandmu sendiri? [Tanya paket Whitelabel](https://wa.me/6285161364811?text=Whitelabel:Doughos).

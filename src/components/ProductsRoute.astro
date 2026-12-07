@@ -6,6 +6,7 @@ import PricingBadge from "./PricingBadge.astro";
 import RevealScript from "./RevealScript.astro";
 import Icon from "./Icon.astro";
 import CircuitMotif from "./CircuitMotif.astro";
+import CompareTable from "./CompareTable.astro";
 import { withBase } from "../lib/paths";
 import { localeHref, type Lang } from "../lib/i18n";
 import { categoryByLabel, catText, productPathLang } from "../lib/categories";
@@ -79,6 +80,7 @@ const S =
         viewDetails: "Lihat detail",
         catDesc: (blurb: string, label: string) => `${blurb} Katalog ${label} dari GrintByte.`,
         moved: "Halaman ini pindah ke",
+        by: "oleh",
       }
     : {
         products: "Products",
@@ -132,6 +134,7 @@ const S =
         viewDetails: "View details",
         catDesc: (blurb: string, label: string) => `${blurb} The GrintByte ${label} catalog.`,
         moved: "This page has moved to",
+        by: "by",
       };
 
 const allProducts = await getCollection("products");
@@ -171,26 +174,34 @@ const related = product
   : [];
 const Content = product ? (await render(lang === "id" && trans ? trans : product)).Content : null;
 
-// Landing-style hero (optional): English file owns the structure and visuals,
-// the products-id file overrides the text per field.
-const heroEn = product?.data.hero;
-const tHero = lang === "id" ? t?.hero : undefined;
-const hero = heroEn
-  ? {
-      ...heroEn,
-      ...(tHero && {
-        eyebrow: tHero.eyebrow || heroEn.eyebrow,
-        headline: tHero.headline || heroEn.headline,
-        subheadline: tHero.subheadline || heroEn.subheadline,
-        note: tHero.note || heroEn.note,
-        cta_primary: { ...heroEn.cta_primary, text: tHero.cta_primary_text || heroEn.cta_primary.text },
-        cta_secondary:
-          heroEn.cta_secondary && { ...heroEn.cta_secondary, text: tHero.cta_secondary_text || heroEn.cta_secondary.text },
-      }),
-    }
-  : undefined;
-// Hero CTA targets: external links and in-page anchors pass through untouched.
+// Long-form landing page (optional): the Indonesian file's landing replaces
+// the English one whole, falling back to English when it has none.
+const landing = (lang === "id" && t?.landing) || product?.data.landing;
+// CTA targets: external links and in-page anchors pass through untouched.
 const ctaHref = (url: string) => (/^(https?:|#|mailto:)/.test(url) ? url : localeHref(lang, url));
+const btnClass = (i: number, dark = false) =>
+  `inline-flex min-h-11 items-center rounded-lg px-6 py-3 font-semibold ${
+    i === 0
+      ? dark
+        ? "bg-paper text-brand-deep hover:bg-brand-wash"
+        : "brand-gradient text-white hover:opacity-90"
+      : dark
+        ? "border border-white/60 text-white hover:bg-white/10"
+        : "border border-brand/30 text-brand hover:bg-brand-wash"
+  }`;
+// Landing text fields allow **bold** and [text](url); everything else is
+// escaped. Only http(s), mailto, anchors and site paths become links; site
+// paths are taken as written (not localized), since the app's legal pages
+// exist only once.
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const md = (s: string) =>
+  esc(s)
+    .replace(/\*\*(.+?)\*\*/g, '<strong class="text-ink">$1</strong>')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, text, url) =>
+      /^(https?:|#|mailto:|\/)/.test(url)
+        ? `<a href="${url.startsWith("/") ? withBase(url) : url}" class="font-semibold text-brand underline">${text}</a>`
+        : text,
+    );
 
 // CTA labels and glyphs per owner: crown = Pro purchase, download = free version.
 const isWpOrg = data?.links.store_url?.includes("wordpress.org") ?? false;
@@ -250,7 +261,9 @@ const heroChips = data?.features.slice(0, 3) ?? [];
 const chipPositions = ["-left-6 top-6", "-right-5 top-[22%]", "-left-3 bottom-8"];
 
 // Section nav (YITH-style): only sections that actually have content.
-const sections: [string, string][] = data
+const sections: [string, string][] = landing
+  ? landing.sections.filter((s) => s.anchor && s.nav).map((s) => [s.anchor!, s.nav!])
+  : data
   ? [
       ["overview", S.overview] as [string, string],
       ...(data.features.length ? [["features", S.features] as [string, string]] : []),
@@ -260,14 +273,14 @@ const sections: [string, string][] = data
     ]
   : [];
 
-// Price number for structured data and OG product tags ("$14 one-time" -> "14").
+// Price numbers for structured data and OG product tags ("$14 one-time" -> "14").
 // Always from the ENGLISH price: the USD currency tag must not pick up a
-// translated Rupiah display price.
-const priceNumber = data?.pricing_type === "Paid"
-  ? product?.data.price?.match(/\d+(\.\d+)?/)?.[0]
-  : data?.pricing_type === "Free"
-    ? "0"
-    : undefined;
+// translated Rupiah display price. Freemium lists the free tier plus Pro.
+const enPrice = product?.data.price?.match(/\d+(\.\d+)?/)?.[0];
+const offerPrices = (
+  data?.pricing_type === "Free" ? ["0"] : data?.pricing_type === "Paid" ? [enPrice] : enPrice ? ["0", enPrice] : []
+).filter((p): p is string => Boolean(p));
+const priceNumber = offerPrices.at(-1);
 const productLangPath = product ? productPathLang(product, lang, trans?.data.permalink) : "";
 // The same product in the other language, for hreflang and the switcher.
 const productAltPath = product
@@ -292,15 +305,15 @@ const productLd = data
       ...(data.features.length && { featureList: data.features }),
       ...(data.links.store_url && { installUrl: data.links.store_url }),
       brand: { "@type": "Brand", name: "GrintByte" },
-      ...(priceNumber && {
-        offers: {
+      ...(offerPrices.length && {
+        offers: offerPrices.map((price) => ({
           "@type": "Offer",
-          price: priceNumber,
+          price,
           priceCurrency: "USD",
           availability:
             data.status === "Available" ? "https://schema.org/InStock" : "https://schema.org/PreOrder",
           url: productUrl,
-        },
+        })),
       }),
     }
   : null;
@@ -484,7 +497,7 @@ const crumbs = breadcrumbLd(
 
 {kind === "product" && product && data && (
   <BaseLayout
-    title={data.title}
+    title={landing?.seo_title || data.title}
     description={data.short_description}
     ogType="product"
     ogImage={data.og_image}
@@ -501,13 +514,12 @@ const crumbs = breadcrumbLd(
         </>
       )}
     </Fragment>
-    {hero ? (
-      /* Landing-style hero (owner-directed): SEO headline, own CTAs, and a
-         phone mockup over a replaceable background (hero.image via CMS;
-         placeholder gradient until the owner uploads a real photo). */
+    {landing ? (
+      /* Landing hero (owner-directed): SEO headline, own CTAs, and an
+         example costing card as the one visual. */
       <section class="relative overflow-hidden">
         <CircuitMotif />
-        <div class="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:py-16 lg:grid-cols-[3fr_2fr]">
+        <div class="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:py-16 lg:grid-cols-[1.1fr_.9fr] lg:gap-14">
           <div>
             <nav aria-label="Breadcrumb" class="reveal revealed text-sm text-ink-soft">
               <a href={href("/products")} class="hover:text-brand hover:underline">{S.products}</a>
@@ -518,66 +530,58 @@ const crumbs = breadcrumbLd(
               <span aria-hidden="true"> / </span>
               <span aria-current="page">{data.title}</span>
             </nav>
-            <p class="reveal revealed mt-6" style="--reveal-delay:.05s">
-              <span class="inline-flex items-center rounded-md bg-brand-deep px-2.5 py-1.5 text-xs font-bold uppercase tracking-wide text-white">
-                {hero.eyebrow}
-              </span>
-            </p>
-            <h1 class="reveal revealed mt-4 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl" style="--reveal-delay:.1s">
-              {hero.headline}
+            <h1 class="reveal revealed mt-6 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl" style="--reveal-delay:.1s">
+              {landing.headline}
             </h1>
             <p class="reveal revealed mt-5 max-w-xl text-lg leading-relaxed text-ink-soft" style="--reveal-delay:.2s">
-              {hero.subheadline}
+              {landing.lead}
             </p>
-            <div class="reveal revealed mt-8 flex flex-wrap gap-3" style="--reveal-delay:.3s">
-              <a href={ctaHref(hero.cta_primary.url)} rel="noopener" class="brand-gradient inline-flex min-h-11 items-center rounded-lg px-6 py-3 font-semibold text-white hover:opacity-90">
-                {hero.cta_primary.text}
-              </a>
-              {hero.cta_secondary && (
-                <a href={ctaHref(hero.cta_secondary.url)} class="inline-flex min-h-11 items-center rounded-lg border border-brand/30 px-6 py-3 font-semibold text-brand hover:bg-brand-wash">
-                  {hero.cta_secondary.text}
-                </a>
-              )}
-            </div>
-            {hero.note && (
-              <p class="reveal revealed mt-4 text-sm text-ink-soft" style="--reveal-delay:.4s">{hero.note}</p>
+            {landing.ctas.length > 0 && (
+              <div class="reveal revealed mt-8 flex flex-wrap gap-3" style="--reveal-delay:.3s">
+                {landing.ctas.map((c, i) => (
+                  <a href={ctaHref(c.url)} rel="noopener" class={btnClass(i)}>{c.text}</a>
+                ))}
+              </div>
+            )}
+            {landing.note && (
+              <p class="reveal revealed mt-4 text-sm text-ink-soft" style="--reveal-delay:.4s">{landing.note}</p>
             )}
           </div>
 
-          <div class="relative mx-auto hidden h-[440px] w-full max-w-[460px] lg:block" aria-hidden="true">
-            <div class="absolute inset-0 overflow-hidden rounded-3xl border border-brand-wash shadow-xl shadow-brand-deep/10">
-              {hero.image ? (
-                <img src={withBase(hero.image)} alt="" class="h-full w-full object-cover" fetchpriority="high" />
-              ) : (
-                <div class="h-full w-full bg-gradient-to-br from-[#fdf3e7] via-[#f8e9d3] to-[#f0dcc2]">
-                  <div class="stripe-motif h-full w-full text-[#e4c9a4]/40" />
-                </div>
+          {landing.card && (
+            <div
+              role="img"
+              aria-label={landing.card.alt}
+              class="reveal revealed rounded-md border-2 border-ink bg-paper p-6 tabular-nums shadow-[8px_8px_0_var(--color-brand)]"
+              style="--reveal-delay:.25s"
+            >
+              <p class="font-display text-lg font-bold leading-snug">{landing.card.title}</p>
+              {landing.card.note && <p class="mt-1 text-sm text-ink-soft">{landing.card.note}</p>}
+              <table class="mt-4 w-full">
+                <tbody>
+                  {landing.card.rows.map((r) => (
+                    <tr class="border-b border-dashed border-brand/20">
+                      <td class="py-1.5">{r.label}</td>
+                      <td class="py-1.5 text-right">{r.value}</td>
+                    </tr>
+                  ))}
+                  <tr class="border-b-2 border-ink font-semibold">
+                    <td class="pb-1.5 pt-3">{landing.card.total_label}</td>
+                    <td class="pb-1.5 pt-3 text-right">{landing.card.total_value}</td>
+                  </tr>
+                </tbody>
+              </table>
+              {(landing.card.price || landing.card.margin) && (
+                <p class="mt-4 flex justify-between gap-3 font-semibold">
+                  <span>{landing.card.price}</span>
+                  <span class="text-brand">{landing.card.margin}</span>
+                </p>
+              )}
+              {landing.card.warning && (
+                <p class="mt-4 border-l-4 border-[#b3261e] bg-[#fdf1ef] px-3 py-2.5 text-sm">{landing.card.warning}</p>
               )}
             </div>
-            {hero.screens[0] && (
-              <div class="animate-float absolute right-6 top-1/2 w-[190px] -translate-y-1/2 rounded-[2.1rem] border-[6px] border-ink bg-ink shadow-2xl shadow-brand-deep/30">
-                <img src={withBase(hero.screens[0])} alt="" class="w-full rounded-[1.75rem]" fetchpriority="high" />
-              </div>
-            )}
-            {hero.screens[1] && (
-              <img
-                src={withBase(hero.screens[1])}
-                alt=""
-                class="animate-float absolute left-5 top-10 w-[140px] -rotate-3 rounded-xl border border-brand-wash shadow-lg shadow-brand-deep/20"
-                style="--float-delay:.7s"
-                loading="lazy"
-              />
-            )}
-            {hero.screens[2] && (
-              <img
-                src={withBase(hero.screens[2])}
-                alt=""
-                class="animate-float absolute bottom-[-1rem] left-24 w-[140px] rotate-2 rounded-xl border border-brand-wash shadow-lg shadow-brand-deep/20"
-                style="--float-delay:1.4s"
-                loading="lazy"
-              />
-            )}
-          </div>
+          )}
         </div>
       </section>
     ) : (
@@ -696,7 +700,7 @@ const crumbs = breadcrumbLd(
     </section>
     )}
 
-    {heroMedia && !hero && (
+    {heroMedia && !landing && (
       <dialog id="hero-media-dialog" class="shot-dialog m-auto w-[min(94vw,64rem)] rounded-2xl p-0 shadow-xl backdrop:bg-brand-deep/40 backdrop:backdrop-blur-sm">
         <form method="dialog">
           <button class="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-paper/80 text-ink-soft backdrop-blur-sm hover:bg-brand-wash hover:text-brand" aria-label={S.close}>
@@ -733,6 +737,89 @@ const crumbs = breadcrumbLd(
       </div>
     </nav>
 
+    {landing ? (
+      <div>
+        {landing.sections.map((s) => {
+          const dark = s.style === "dark";
+          return (
+            <section
+              id={s.anchor}
+              class={`scroll-mt-32 py-16 sm:py-20 ${s.style === "alt" ? "bg-paper-dim" : dark ? "bg-brand-night text-white" : ""}`}
+            >
+              <div class="reveal mx-auto max-w-6xl px-4">
+                <h2 class="max-w-3xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{s.title}</h2>
+                {s.intro && (
+                  <p class={`mt-4 max-w-2xl text-lg leading-relaxed ${dark ? "text-white/80" : "text-ink-soft"}`} set:html={md(s.intro)} />
+                )}
+                {s.cols.length > 0 && (
+                  <div class="mt-10 grid gap-9 sm:grid-cols-2 lg:grid-cols-3">
+                    {s.cols.map((c) => (
+                      <div class="border-t-[3px] border-brand-deep pt-4">
+                        <h3 class="text-lg font-bold">{c.title}</h3>
+                        {c.text && <p class="mt-2 leading-relaxed text-ink-soft" set:html={md(c.text)} />}
+                        {c.items.length > 0 && (
+                          <ul class="mt-3 space-y-2">
+                            {c.items.map((item) => (
+                              <li class="flex items-start gap-2.5">
+                                <svg class="mt-1.5 h-4 w-4 shrink-0 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {s.shots.length > 0 && (
+                  <div class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+                    {s.shots.map((shotItem) => (
+                      <img src={withBase(shotItem.image)} alt={shotItem.alt} loading="lazy" class="h-auto w-full rounded-xl border border-brand-wash bg-paper" />
+                    ))}
+                  </div>
+                )}
+                {s.compare && data.free_vs_pro.length > 0 && (
+                  <div class="mt-8">
+                    <CompareTable rows={data.free_vs_pro} freeLabel={s.compare.free_label} proLabel={s.compare.pro_label} thFeature={S.thFeature} included={S.included} notIncluded={S.notIncluded} />
+                  </div>
+                )}
+                {(s.price || s.price_text) && (
+                  <p class="mt-8 text-lg">
+                    <span class="font-display text-4xl font-extrabold tracking-tight text-brand-deep">{s.price}</span>{" "}
+                    {s.price_text}
+                  </p>
+                )}
+                {s.faq.length > 0 && (
+                  <div class="mt-8 max-w-3xl">
+                    {s.faq.map((f) => (
+                      <details class="border-b border-brand-wash py-4">
+                        <summary class="cursor-pointer font-semibold">{f.q}</summary>
+                        <p class="mt-2.5 leading-relaxed text-ink-soft" set:html={md(f.a)} />
+                      </details>
+                    ))}
+                  </div>
+                )}
+                {s.note && <p class="mt-8 max-w-3xl leading-relaxed text-ink-soft" set:html={md(s.note)} />}
+                {s.ctas.length > 0 && (
+                  <div class="mt-8 flex flex-wrap gap-3">
+                    {s.ctas.map((c, i) => (
+                      <a href={ctaHref(c.url)} rel="noopener" class={btnClass(i, dark)}>{c.text}</a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </section>
+          );
+        })}
+        {/* Fine print: version line plus the product body (legal links etc.). */}
+        <section class="mx-auto max-w-6xl px-4 py-8 text-sm text-ink-soft">
+          {data.version && (
+            <p>{data.title} v{data.version} {S.by} GrintByte.{data.compatibility && ` ${data.compatibility}.`}</p>
+          )}
+          <div class="prose-grint mt-2 max-w-none text-sm">{Content && <Content />}</div>
+        </section>
+      </div>
+    ) : (
     <article class="mx-auto max-w-6xl px-4 py-10 sm:py-12">
       <div class="grid gap-10 lg:grid-cols-[2fr_1fr]">
         <div>
@@ -760,40 +847,8 @@ const crumbs = breadcrumbLd(
           {data.free_vs_pro.length > 0 && (
             <section id="compare" class="mt-12 scroll-mt-32" aria-labelledby="compare-title">
               <h2 id="compare-title" class="text-xl font-bold">{S.compare}</h2>
-              <div class="mt-4 overflow-x-auto rounded-xl border border-brand-wash">
-                <table class="w-full text-sm">
-                  <thead>
-                    <tr class="border-b border-brand-wash text-left">
-                      <th scope="col" class="px-4 py-3 font-semibold">{S.thFeature}</th>
-                      <th scope="col" class="w-32 px-4 py-3 text-center font-semibold">Free</th>
-                      <th scope="col" class="w-40 bg-brand-wash px-4 py-3 text-center font-semibold text-brand-deep">Pro</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {data.free_vs_pro.map((row) => (
-                      <tr class="border-b border-brand-wash last:border-0">
-                        <td class="px-4 py-3">{row.feature}</td>
-                        {[row.free, row.pro].map((value, i) => (
-                          <td class={`px-4 py-3 text-center ${i === 1 ? "bg-brand-wash/60 font-medium text-brand-deep" : "text-ink-soft"}`}>
-                            {value === "yes" ? (
-                              <>
-                                <svg class="mx-auto h-4 w-4 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
-                                <span class="sr-only">{S.included}</span>
-                              </>
-                            ) : value === "no" ? (
-                              <>
-                                <svg class="mx-auto h-4 w-4 text-ink-soft/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-                                <span class="sr-only">{S.notIncluded}</span>
-                              </>
-                            ) : (
-                              value
-                            )}
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              <div class="mt-4">
+                <CompareTable rows={data.free_vs_pro} freeLabel="Free" proLabel="Pro" thFeature={S.thFeature} included={S.included} notIncluded={S.notIncluded} />
               </div>
             </section>
           )}
@@ -935,18 +990,19 @@ const crumbs = breadcrumbLd(
           )}
         </aside>
       </div>
-
-      {related.length > 0 && (
-        <section class="mt-16" aria-labelledby="related-title">
-          <h2 id="related-title" class="text-xl font-bold">{S.more(productCategoryLabel!)}</h2>
-          <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((p) => (
-              <ProductCard product={p} lang={lang} trans={transMap.get(p.id)} />
-            ))}
-          </div>
-        </section>
-      )}
     </article>
+    )}
+
+    {related.length > 0 && (
+      <section class="mx-auto max-w-6xl px-4 pb-12" aria-labelledby="related-title">
+        <h2 id="related-title" class="text-xl font-bold">{S.more(productCategoryLabel!)}</h2>
+        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {related.map((p) => (
+            <ProductCard product={p} lang={lang} trans={transMap.get(p.id)} />
+          ))}
+        </div>
+      </section>
+    )}
     <RevealScript />
   </BaseLayout>
 )}

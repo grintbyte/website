@@ -1,0 +1,48 @@
+---
+/** Free vs Pro table: "yes"/"no" cells render as icons, anything else as text. */
+interface Props {
+  rows: { feature: string; free: string; pro: string }[];
+  freeLabel: string;
+  proLabel: string;
+  thFeature: string;
+  included: string;
+  notIncluded: string;
+}
+const { rows, freeLabel, proLabel, thFeature, included, notIncluded } = Astro.props;
+---
+
+<div class="overflow-x-auto rounded-xl border border-brand-wash bg-paper">
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="border-b border-brand-wash text-left">
+        <th scope="col" class="px-4 py-3 font-semibold">{thFeature}</th>
+        <th scope="col" class="w-32 px-4 py-3 text-center font-semibold">{freeLabel}</th>
+        <th scope="col" class="w-40 bg-brand-wash px-4 py-3 text-center font-semibold text-brand-deep">{proLabel}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr class="border-b border-brand-wash last:border-0">
+          <td class="px-4 py-3">{row.feature}</td>
+          {[row.free, row.pro].map((value, i) => (
+            <td class={`px-4 py-3 text-center ${i === 1 ? "bg-brand-wash/60 font-medium text-brand-deep" : "text-ink-soft"}`}>
+              {value === "yes" ? (
+                <>
+                  <svg class="mx-auto h-4 w-4 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+                  <span class="sr-only">{included}</span>
+                </>
+              ) : value === "no" ? (
+                <>
+                  <svg class="mx-auto h-4 w-4 text-ink-soft/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  <span class="sr-only">{notIncluded}</span>
+                </>
+              ) : (
+                value
+              )}
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
